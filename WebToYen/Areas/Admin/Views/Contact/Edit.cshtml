@@ -1,0 +1,88 @@
+﻿@model WebToYen.Models.Contact
+
+@{
+    ViewData["Title"] = "Chỉnh Sửa Liên Hệ";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm rounded-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">@ViewData["Title"]</h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3 row">
+                    <label class="col-sm-2 col-form-label">Họ và Tên</label>
+                    <div class="col-sm-10">
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3 row">
+                    <label class="col-sm-2 col-form-label">Email</label>
+                    <div class="col-sm-10">
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3 row">
+                    <label class="col-sm-2 col-form-label">Số điện thoại</label>
+                    <div class="col-sm-10">
+                        <input asp-for="Phone" class="form-control" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3 row">
+                    <label class="col-sm-2 col-form-label">Nội dung liên hệ</label>
+                    <div class="col-sm-10">
+                        <textarea asp-for="Description" class="form-control"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3 row">
+                    <label class="col-sm-2 col-form-label">Bản đồ (Google Map)</label>
+                    <div class="col-sm-10">
+                        <input asp-for="Map" class="form-control" />
+                        <span asp-validation-for="Map" class="text-danger"></span>
+                        <td>
+                            @if (!string.IsNullOrEmpty(Model.Map))
+                            {
+                                @Html.Raw(Model.Map)
+                            }
+                            else
+                            {
+                                <span class="text-muted fst-italic">Không có</span>
+                            }
+                        </td>
+
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ContactType" class="form-label"></label>
+                    <select asp-for="ContactType" class="form-select">
+                        <option value="">-- Chọn loại liên hệ --</option>
+                        <option value="Khách hàng">Khách hàng</option>
+                        <option value="Đối tác">Đối tác</option>
+                        <option value="Khác">Khác</option>
+                    </select>
+                    <span asp-validation-for="ContactType" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">← Quay lại</a>
+                    <button type="submit" class="btn btn-success">Lưu thay đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

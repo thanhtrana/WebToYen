@@ -1,0 +1,48 @@
+﻿@{
+    var banners = ViewBag.Banners as List<WebToYen.Models.Banner>;
+    int index = 0;
+}
+
+<!-- start banner section -->
+<section id="banner">
+    <div class="row">
+        <div id="myCarousel"
+             class="carousel slide mb-6"
+             data-bs-ride="carousel">
+
+            <div class="carousel-inner">
+                @foreach (var banner in banners)
+                {
+                    <div class="carousel-item @(index == 0 ? "active" : "")">
+                        <a class="d-block w-100" href="#">
+                            <picture class="full-image">
+                                <img class="d-block w-100"
+                                     width="1920"
+                                     height="600"
+                                     src="@Url.Content("~/media/banners/" + banner.Image)"
+                                     alt="@banner.BannerName" />
+                            </picture>
+                        </a>
+                    </div>
+                    index++;
+                }
+            </div>
+
+            <button class="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#myCarousel"
+                    data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next"
+                    type="button"
+                    data-bs-target="#myCarousel"
+                    data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+</section>
+<!-- end banner section -->

@@ -1,0 +1,73 @@
+﻿@model WebToYen.Models.Contact
+@{
+    ViewData["Title"] = "Tạo liên hệ mới";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm rounded-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">@ViewData["Title"]</h4>
+        </div>
+        <div class="card-body">
+            @if (TempData["error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["error"]</div>
+            }
+
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Phone" class="form-label"></label>
+                    <input asp-for="Phone" class="form-control" />
+                    <span asp-validation-for="Phone" class="text-danger" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                    <span asp-validation-for="Description" class="text-danger" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Map" class="form-label"></label>
+                    <input asp-for="Map" class="form-control" />
+                    <span asp-validation-for="Map" class="text-danger" />
+
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ContactType" class="form-label"></label>
+                    <select asp-for="ContactType" class="form-select">
+                        <option value="">-- Chọn loại liên hệ --</option>
+                        <option value="Khách hàng">Khách hàng</option>
+                        <option value="Đối tác">Đối tác</option>
+                        <option value="Khác">Khác</option>
+                    </select>
+                    <span asp-validation-for="ContactType" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-secondary">← Quay lại</a>
+                    <button type="submit" class="btn btn-primary">Tạo mới</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

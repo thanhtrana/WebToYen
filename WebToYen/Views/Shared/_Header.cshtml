@@ -1,0 +1,190 @@
+﻿@* Header Section *@
+<section id="header">
+    <div class="header-top">
+        <div class="container">
+            <div class="header-navbar-posion d-flex align-items-center justify-content-between">
+
+                <!-- Mobile Menu Button -->
+                <div class="col-md-4 d-lg-none d-xl-none">
+                    <div class="header-top-menu">
+                        <div class="header-btn-categories" id="dropdownBtn">
+                            <i class="bi bi-list"></i>
+                        </div>
+
+                        <!-- Overlay -->
+                        <div id="overlay" class="overlay"></div>
+
+                        <!-- Side Menu -->
+                        <div id="sideMenu" class="side-menu">
+                            <div class="header-top-side">
+                                <div class="header-top-close">
+                                    <span class="close" id="closeBtn"><i class="bi bi-x"></i></span>
+                                </div>
+                                <ul class="header-top-navbar-side">
+                                    <li><a asp-action="Index" asp-controller="Home">Trang chủ</a></li>
+                                    <li>
+                                        <a href="#">Sản phẩm <i class="hd-top-mb-right bi bi-chevron-right"></i></a>
+                                        <ul class="hd-top-mb-ul">
+                                            <li><a href="/to-yen.html">Tổ yến</a></li>
+                                            <li><a href="/collection/toyentho.html">Yến chưng tươi</a></li>
+                                            <li><a href="#">Yến chưng sẵn</a></li>
+                                            <li><a href="#">CiCi Skin Aura</a></li>
+                                            <li><a href="/collection/yencaocap.html">Set quà biếu cao cấp</a></li>
+                                            <li><a href="#">Fer Valley</a></li>
+                                            <li><a href="#">Sét quà tết</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="#">Khuyến mãi</a></li>
+                                    <li><a href="#">Tin tức</a></li>
+                                    <li><a asp-action="Contact" asp-controller="Home">Liên hệ</a></li>
+                                    <li><a href="#">Về chúng tôi</a></li>
+                                    <li><a href="#">Chính sách đại lý</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logo -->
+                <div class="header-img-logo col-lg-1 col-md-6">
+                    <a asp-action="Index" asp-controller="Home">
+                        <img src="/image/logo.webp" alt="logo" />
+                    </a>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="header-search col-lg-7 d-none d-lg-block d-xl-block">
+                    <div class="header-search-from">
+                        <form asp-controller="Product" asp-action="Search" method="get">
+                            <div class="header-input">
+                                <p id="searchError" class="search-error-text d-none">! Vui lòng điền vào trường này</p>
+                                <input id="searchInput"
+                                       name="searchTerm"
+                                       class="header-input-search"
+                                       placeholder="Trao gửi tri ân - Nhận niềm vui mới"
+                                       type="text" />
+                                <button id="searchBtn"
+                                        class="header-input-button"
+                                        type="submit"
+                                        aria-label="Tìm Kiếm">
+                                    <i class="ti-search"></i> Tìm kiếm
+                                </button>
+                            </div>
+                        </form>
+                        <div class="header-search-text">
+                            <span><a asp-controller="Product" asp-action="Search" asp-route-searchTerm="Thượng Vy Yến biển">Thượng Vy Yến biển</a></span>
+                            <span><a asp-controller="Product" asp-action="Search" asp-route-searchTerm="Tổ yến">Tổ yến</a></span>
+                            <span><a asp-controller="Product" asp-action="Search" asp-route-searchTerm="Yến chưng tươi">Yến chưng tươi</a></span>
+                            <span><a asp-controller="Product" asp-action="Search" asp-route-searchTerm="Yến chưng sẵn">Yến chưng sẵn</a></span>
+                            <span><a asp-controller="Product" asp-action="Search" asp-route-searchTerm="Sữa Hạt Tổ Yến">Sữa Hạt Tổ Yến</a></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account + MiniCart -->
+                <div class="header-account-shop col-lg-4 col-md-2">
+                    <div class="header-account">
+                        <div class="account-toggle-area" id="accountToggle">
+                            <div class="header-account-icon">
+                                <button type="button" class="btn btn-link p-0 border-0">
+                                    <i class="bi bi-person"></i>
+                                </button>
+
+                            </div>
+                            <div class="account-info d-none d-lg-block">
+                                @if (User.Identity?.IsAuthenticated ?? false)
+                                {
+                                    <div class="text-primary">Xin chào,</div>
+                                    <div><strong>@User.Identity.Name</strong></div>
+
+                                }
+                                else
+                                {
+                                    <div class="account-login-text">
+                                        <span><a asp-controller="Account" asp-action="Login"> Đăng nhập</a></span> 
+                                        /
+                                        <span><a asp-controller="Account" asp-action="Register"> Đăng ký</a></span>
+                                    </div>
+                                    <div><span>Tài khoản</span></div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Dropdown menu -->
+                        <ul class="account-dropdown-menu" id="accountMenu">
+                            @if (User.Identity?.IsAuthenticated ?? false)
+                            {
+                                <li class="dropdown-header">
+                                    👋 Xin chào, <strong>@User.Identity.Name</strong>
+                                </li>
+                                <li><a asp-controller="Account" asp-action="Index"><i class="bi bi-gear"></i> Tài khoản</a></li>
+                                <li><a asp-controller="Cart" asp-action="Index"><i class="bi bi-cart"></i> Giỏ hàng</a></li>
+                                <li><a asp-controller="Account" asp-action="History"><i class="bi bi-bag"></i> Đơn hàng</a></li>
+                                <li><hr /></li>
+                                <li><a class="text-danger" asp-controller="Account" asp-action="Logout"><i class="bi bi-box-arrow-right"></i> Đăng xuất</a></li>
+                            }
+                            else
+                            {
+                                <li><a asp-controller="Account" asp-action="Login"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</a></li>
+                                <li><a asp-controller="Account" asp-action="Register"><i class="bi bi-person-plus"></i> Đăng ký</a></li>
+                                <li><hr /></li>
+                                <li><a asp-controller="Cart" asp-action="Index"><i class="bi bi-cart"></i> Giỏ hàng</a></li>
+                            }
+                        </ul>
+                    </div>
+
+
+                    @await Component.InvokeAsync("MiniCart")
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop Navbar -->
+    <div class="header-navbar d-none d-lg-block d-xl-block">
+        <div class="header-navbar-bottom">
+            <div class="container position-relative">
+                <div class="row align-items-center justify-content-start">
+
+                    <!-- Danh mục -->
+                    <div class="col-xl-3">
+                        <div class="header-btn-menu">
+                            <div class="header-btn-categories" id="categoryDropdown">
+                                <i class="header-btn-categories-list bi bi-list"></i>
+                                <div class="header-btn-ctg-span">
+                                    <span>Danh Mục</span>
+                                    <span class="header-btn-ctg-text">Sản Phẩm</span>
+                                </div>
+                            </div>
+                            <div class="header-btn-navbar">
+                                <ul class="header-btn-navbar-menu">
+                                    <vc:categories></vc:categories>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Menu -->
+                    <div class="col-xl-9">
+                        <div class="header-navbar-menu">
+                            <nav class="navbar-main">
+                                <ul class="navbar-ul d-flex">
+                                    <li><a asp-action="Index" asp-controller="Home">Trang chủ</a></li>
+                                    @await Component.InvokeAsync("NavbarCategories")
+                                    <li><a href="#">Khuyến Mãi</a></li>
+                                    <li><a href="#">Tin Tức</a></li>
+                                    <li><a asp-action="Contact" asp-controller="Home">Liên Hệ</a></li>
+                                    <li><a href="#">Về Chúng Tôi</a></li>
+                                    <li><a href="#">Chính Sách Đại Lý</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="~/js/Header-account.js"></script>

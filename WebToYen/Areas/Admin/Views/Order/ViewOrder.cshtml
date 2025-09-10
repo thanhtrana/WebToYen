@@ -1,0 +1,205 @@
+﻿@model Order
+
+
+
+<div class="container mt-4">
+    <div class="card shadow-sm rounded-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Chi Tiết Đơn Hàng - @Model.OrderCode</h5>
+        </div>
+        <div class="card-body">
+
+            <!-- Thông tin khách hàng -->
+            <div class="mb-4">
+                <h6 class="fw-bold">Thông tin khách hàng</h6>
+                <p><strong>Họ tên:</strong> @Model.FullName</p>
+                <p><strong>Email:</strong> @Model.UserEmail</p>
+                <p><strong>Điện thoại:</strong> @Model.Phone</p>
+                <p><strong>Địa chỉ:</strong> @Model.ShippingAddress</p>
+                <p><strong>Ngày đặt:</strong> @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+                <p>
+                    <strong>Trạng thái:</strong>
+                    <select class="form-select d-inline-block w-auto select-update-order">
+                        <option value="1" selected="@(Model.Status == OrderStatus.Pending)">Chờ xử lý</option>
+                        <option value="2" selected="@(Model.Status == OrderStatus.Confirmed)">Đã xác nhận</option>
+                        <option value="3" selected="@(Model.Status == OrderStatus.Shipping)">Đang giao</option>
+                        <option value="4" selected="@(Model.Status == OrderStatus.Completed)">Hoàn tất</option>
+                        <option value="5" selected="@(Model.Status == OrderStatus.Cancelled)">Đã hủy</option>
+                        <option value="6" selected="@(Model.Status == OrderStatus.Paid)">Đã thanh toán</option>
+
+
+                    </select>
+                </p>
+
+            </div>
+            @if (Model.PaymentMethod == "MOMO" && Model.MomoInfos != null && Model.MomoInfos.Any())
+            {
+                <div class="mb-4">
+                    <h6 class="fw-bold text-success">Thông tin thanh toán MoMo</h6>
+                    @foreach (var momo in Model.MomoInfos)
+                    {
+                        <p><strong>Mã giao dịch MoMo:</strong> @momo.MomoOrderId</p>
+                        <p><strong>Transaction ID:</strong> @momo.TransId</p>
+                        <p><strong>Số tiền:</strong> @momo.Amount.ToString("N0") đ</p>
+                        <p><strong>Ngày thanh toán:</strong> @momo.DatePaid.ToString("dd/MM/yyyy HH:mm")</p>
+                    }
+                </div>
+            }
+            else if (Model.PaymentMethod == "MOMO")
+            {
+                <p class="text-muted">Chưa có giao dịch MoMo</p>
+            }
+
+
+            @if (Model.PaymentMethod == "VNPAY" && Model.VnpayInfos != null && Model.VnpayInfos.Any())
+            {
+                <div class="mb-4">
+                    <h6 class="fw-bold text-danger">Thông tin thanh toán VNPay</h6>
+                    @foreach (var vnpay in Model.VnpayInfos)
+                    {
+                        <p><strong>Mã giao dịch VNPay:</strong> @vnpay.TransactionId</p>
+                        <p><strong>Payment ID (TxnRef):</strong> @vnpay.PaymentId</p>
+                        <p><strong>Ngân hàng:</strong> @vnpay.BankCode</p>
+                        <p><strong>Số tiền:</strong> @( (vnpay.Amount / 100).ToString("N0") ) đ</p>
+                        <p><strong>Ngày thanh toán:</strong> @vnpay.DatePaid.ToString("dd/MM/yyyy HH:mm")</p>
+                        <p><strong>Response Code:</strong> @vnpay.VnPayResponseCode</p>
+                    }
+                </div>
+            }
+            else if (Model.PaymentMethod == "VNPAY")
+            {
+                <p class="text-muted">Chưa có giao dịch VNPay</p>
+            }
+
+
+
+
+            <!-- Bảng sản phẩm -->
+            <table class="table table-bordered table-striped table-hover align-middle text-center" id="myTable">
+                <thead class="table-light">
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody data-ordercode="@Model.OrderCode">
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        var thanhTien = item.Quantity * item.UnitPrice;
+                        <tr>
+                            <td class="text-start">@item.Product.Name</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.UnitPrice.ToString("N0") đ</td>
+                            <td>@thanhTien.ToString("N0") đ</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr class="fw-bold">
+                        <td colspan="3" class="text-end">Tổng cộng:</td>
+                        <td>@Model.OrderItems.Sum(x => x.Quantity * x.UnitPrice).ToString("N0") đ</td>
+                    </tr>
+                    @if (Model.DiscountAmount.HasValue && Model.DiscountAmount.Value > 0)
+                    {
+                        <tr class="fw-bold text-success">
+                            <td colspan="3" class="text-end">Giảm giá:</td>
+                            <td>-@Model.DiscountAmount.Value.ToString("N0") đ</td>
+                        </tr>
+                    }
+                    <tr class="fw-bold">
+                        <td colspan="3" class="text-end">Phí vận chuyển:</td>
+                        <td>@Model.ShippingFee.ToString("N0") đ</td>
+                    </tr>
+                    <tr class="fw-bold">
+                        <td colspan="3" class="text-end">Tổng đơn hàng:</td>
+                        <td>
+                            @((Model.OrderItems.Sum(x => x.Quantity * x.UnitPrice) - (Model.DiscountAmount ?? 0) + Model.ShippingFee).ToString("N0")) đ
+
+                        </td>
+                    </tr>
+                </tfoot>
+
+            </table>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-action="Index" asp-controller="Order" class="btn btn-secondary">← Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Update status
+            $('.select-update-order').change(function () {
+                const status = $(this).val();
+                const orderCode = $('tbody').data('ordercode');
+
+                Swal.fire({
+                    title: 'Đang xử lý...',
+                    allowOutsideClick: false,
+                    didOpen: () => { Swal.showLoading(); }
+                });
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("UpdateOrder")",
+                    data: { status: status, ordercode: orderCode },
+                    success: function (result) {
+                        if (result.success) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Thành công',
+                                text: 'Cập nhật đơn hàng thành công!',
+                                confirmButtonText: 'OK'
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Thất bại',
+                                text: result.message || 'Không thể cập nhật đơn hàng.',
+                                confirmButtonText: 'OK'
+                            });
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Lỗi',
+                            text: 'Đã xảy ra lỗi khi gửi yêu cầu.',
+                            confirmButtonText: 'OK'
+                        });
+                        console.error("Lỗi update order: ", error);
+                    }
+                });
+            });
+
+            // DataTables
+            $('#myTable').DataTable({
+                responsive: true,
+                paging: false,
+                info: false,
+                lengthChange: false,
+                searching: false,
+                language: {
+                    search: "🔍 Tìm kiếm:",
+                    zeroRecords: "Không tìm thấy dữ liệu phù hợp",
+                    infoEmpty: "",
+                    infoFiltered: ""
+                },
+                dom: 'Bfrtip',
+                buttons: [
+                    { extend: 'pdfHtml5', text: '📝 PDF', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'print', text: '🖨️ In', className: 'btn btn-secondary btn-sm' }
+                ]
+            });
+        });
+    </script>
+}
+

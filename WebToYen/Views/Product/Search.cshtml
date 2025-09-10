@@ -1,0 +1,174 @@
+﻿@model IPagedList<Product>
+
+@{
+    ViewData["Title"] = ViewBag.Keyword;
+    string currentSort = ViewBag.CurrentSortOrder as string ?? "";
+    var pagedModel = Model; // ✔️ Không gọi ToPagedList nữa
+}
+
+
+<section id="content" class="main-content">
+    <div class="container">
+        <div id="collection-body py-3">
+            <div class="row">
+                <div class="col-md-12 col-12">
+                    <div class="row clt-flex-reverse">
+                        <div class="col-12 col-md-12 clt-mb">
+                            <div class="bg-white">
+                                <div class="wrap-cnt-title">
+                                    <div class="heading-clt">
+                                        <div class="row">
+                                            <div class="col-12 col-md-6 head-clt-title">
+                                                <h1 class="title">Tất cả sản phẩm</h1>
+                                            </div>
+                                            <div class="col-6 col-md-6 head-clt-filter">
+                                                <div class="filter-btn-wrap">
+                                                    <a href="" class="filter-link">
+                                                        <i class="bi bi-funnel"></i>
+                                                        Bộ Lọc
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar Filters giữ nguyên -->
+                        <div class="col-12 col-md-12 clt-mb filter-wrap">
+                            <div class="sidebar-box">
+                                <div class="sidebar-module bg-white">
+                                    <div class="sidebar-filter">
+                                        <div class="layerted">
+                                            <div class="sidebar-block block-content">
+                                                <!-- Các bộ lọc giữ nguyên -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sort -->
+                        <div class="col-12 col-md-12 mb-15">
+                            <div class="bg-white">
+                                <div class="d-block wrap-filter-custom">
+                                    <label class="lb-filter">Sắp xếp theo:</label>
+                                    <div class="filter-wrapp-2">
+                                        <div class="option browse-tags customcol_sort">
+                                            <a asp-action="All" asp-route-sortOrder="price-ascending" class="@(currentSort == "price-ascending" ? "active" : "")"><i></i> Giá: Tăng dần</a>
+                                            <a asp-action="All" asp-route-sortOrder="price-descending" class="@(currentSort == "price-descending" ? "active" : "")"><i></i> Giá: Giảm dần</a>
+                                            <a asp-action="All" asp-route-sortOrder="title-ascending" class="@(currentSort == "title-ascending" ? "active" : "")"><i></i> Tên: A-Z</a>
+                                            <a asp-action="All" asp-route-sortOrder="title-descending" class="@(currentSort == "title-descending" ? "active" : "")"><i></i> Tên: Z-A</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Danh sách sản phẩm -->
+                        <div class="col-12 col-md-12">
+                            <div class="bg-white">
+                                <div class="content-product">
+                                    <div class="content-product-list">
+                                        <div class="row d-flex ct-product-list">
+                                            @if (!pagedModel.Any())
+                                            {
+                                                <p>Không có sản phẩm nào.</p>
+                                            }
+                                            else
+                                            {
+                                                foreach (var item in pagedModel.Where(p => p.Stock > 0))
+                                                {
+                                                    <div class="col-6 col-md-4 col-lg-3" data-type="nuoc-yen">
+                                                        <div class="container-home-pdt-other">
+                                                            <div class="cn-top-pdt-card">
+                                                                <a class="cn-top-pdt-card-img" asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId">
+                                                                    @{
+                                                                        var primaryImage = item.ProductImages.FirstOrDefault(p => p.IsPrimary);
+                                                                        string imageUrl = primaryImage != null && !string.IsNullOrEmpty(primaryImage.ImageUrl)
+                                                                        ? Url.Content("~/media/products/" + primaryImage.ImageUrl)
+                                                                        : Url.Content("~/media/products/default.jpg");
+                                                                    }
+                                                                    <img src="@imageUrl" alt="@item.Name" />
+
+                                                                    <div class="img-overlay"></div>
+                                                                </a>
+                                                            </div>
+                                                            <div class="cn-top-pdt-text">
+                                                                <h3 class="cn-top-pdt-h">
+                                                                    <a asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId" class="cn-top-pdt-name">
+                                                                        @item.Name
+                                                                    </a>
+                                                                </h3>
+                                                                <div class="cn-top-pdt-star">
+                                                                    <a class="pdt-star">
+                                                                        <i class="bi bi-star"></i>
+                                                                        <i class="bi bi-star"></i>
+                                                                        <i class="bi bi-star"></i>
+                                                                        <i class="bi bi-star"></i>
+                                                                        <i class="bi bi-star"></i>
+                                                                    </a>
+                                                                </div>
+                                                                <div class="cn-top-pdt-price">
+                                                                    <p class="pdt-price">
+                                                                        <span class="span-price">@item.Price.ToString("N0") đ</span>
+                                                                    </p>
+                                                                </div>
+                                                                <div class="cn-top-pdt-buy">
+                                                                    <a asp-action="Add" asp-controller="Cart" asp-route-id="@item.ProductId">
+                                                                        <button class="cn-btn-buy btn btn mb-2 mb-md-0">
+                                                                            <span> Thêm vào giỏ </span>
+                                                                            <div class="icon cn-btn-icon d-flex align-items-center justify-content-center">
+                                                                                <i class="bi bi-cart3"></i>
+                                                                            </div>
+                                                                        </button>
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            }
+                                        </div>
+
+                                        <!-- Pagination -->
+                                        @if (pagedModel.PageCount > 1)
+                                        {
+                                            <nav class="mt-4 d-flex justify-content-center" aria-label="Page navigation">
+                                                <ul class="pagination">
+                                                    @if (pagedModel.HasPreviousPage)
+                                                    {
+                                                        <li class="page-item">
+                                                            <a class="page-link" href="?page=@(pagedModel.PageNumber - 1)&searchTerm=@ViewBag.Keyword">«</a>
+                                                        </li>
+                                                    }
+                                                    @for (int i = 1; i <= pagedModel.PageCount; i++)
+                                                    {
+                                                        <li class="page-item @(i == pagedModel.PageNumber ? "active" : "")">
+                                                            <a class="page-link" href="?page=@i&searchTerm=@ViewBag.Keyword">@i</a>
+                                                        </li>
+                                                    }
+                                                    @if (pagedModel.HasNextPage)
+                                                    {
+                                                        <li class="page-item">
+                                                            <a class="page-link" href="?page=@(pagedModel.PageNumber + 1)&searchTerm=@ViewBag.Keyword">»</a>
+                                                        </li>
+                                                    }
+                                                </ul>
+                                            </nav>
+                                        }
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

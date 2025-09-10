@@ -1,0 +1,116 @@
+﻿@model WebToYen.Models.Product
+@{
+    ViewData["Title"] = "Tạo Sản Phẩm Mới";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm rounded-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">@ViewData["Title"]</h4>
+        </div>
+        <div class="card-body">
+            @if (TempData["error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["error"]</div>
+            }
+
+            <form asp-action="Create" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label">Tên sản phẩm</label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ShortDescription" class="form-label">Mô tả ngắn</label>
+                    <input asp-for="ShortDescription" class="form-control" />
+                    <span asp-validation-for="ShortDescription" class="text-danger" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label">Mô tả chi tiết</label>
+                    <textarea asp-for="Description" id="Description" class="form-control" rows="6"></textarea>
+                    <span asp-validation-for="Description" class="text-danger" />
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label asp-for="Price" class="form-label">Giá</label>
+                        <input asp-for="Price" pattern="[0-9.,]+" class="form-control typing-price" />
+                        <span id="price-convert"></span>
+                        <span asp-validation-for="Price" class="text-danger" />
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="DiscountPrice" class="form-label">Giá khuyến mãi</label>
+                        <input asp-for="DiscountPrice" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Stock" class="form-label">Kho</label>
+                        <input asp-for="Stock" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="mb-3 mt-3">
+                    <label class="form-label">Ảnh sản phẩm</label>
+                    <input name="ImageUploads" class="form-control" type="file" multiple onchange="previewImages(this)" />
+                    <div id="preview-container" class="mt-2 d-flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CategoryId" class="form-label">Danh mục</label>
+                    <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories">
+                        <option value="">-- Chọn danh mục --</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" asp-controller="Product" class="btn btn-secondary">← Quay lại</a>
+                    <button type="submit" class="btn btn-primary">Tạo mới</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+
+    <script src="/ckeditor/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace("Description");
+
+        function previewImages(input) {
+            const container = document.getElementById("preview-container");
+            container.innerHTML = "";
+
+            if (input.files && input.files.length > 0) {
+                Array.from(input.files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = e => {
+                        const img = document.createElement("img");
+                        img.src = e.target.result;
+                        img.style.height = "100px";
+                        img.style.marginRight = "10px";
+                        img.style.border = "1px solid #ccc";
+                        img.style.padding = "2px";
+                        img.style.borderRadius = "4px";
+                        container.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+        }
+    </script>
+    <script>
+        $(".typing-price").on("keyup",function(){
+            var curency_input = $(this).val();
+                  $("#price-convert").html(new Intl.NumberFormat("vn-VN", { style: "currency", currency: "VND" }).format(
+          curency_input,
+        ),);
+        });
+
+    </script>
+}

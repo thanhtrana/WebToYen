@@ -1,0 +1,19 @@
+﻿@model WebToYen.Models.Momo.MomoExecuteResponseModel
+
+<div class="container">
+    <h2 class="text-center">Thanh toán MoMo</h2>
+
+    <div class="alert alert-success">
+        <h4>Thanh toán thành công!</h4>
+        <p><strong>Họ tên:</strong> @Model.FullName</p>
+        <p><strong>Mã đơn hàng:</strong> @Model.OrderId</p>
+        <p><strong>Số tiền:</strong> @Model.Amount VND</p>
+        <p><strong>Thông tin đơn hàng:</strong> @Model.OrderInfo</p>
+    </div>
+
+    <div class="text-center">
+        <a asp-controller="Account" asp-action="History" class="btn btn-outline-secondary">
+            ⬅ Xem lịch sử đơn hàng
+        </a>
+    </div>
+</div>

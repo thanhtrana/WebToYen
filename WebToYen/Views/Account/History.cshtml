@@ -1,0 +1,130 @@
+﻿@model IEnumerable<Order>
+
+@{
+    ViewData["Title"] = "Lịch sử đơn hàng của bạn";
+}
+
+<section class="space"></section>
+
+<div class="container">
+    <h3 class="mb-4 text-center fw-bold">📦 Lịch sử đơn hàng</h3>
+
+    <div class="row">
+        @if (!Model.Any())
+        {
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    Bạn chưa có đơn hàng nào.
+                </div>
+            </div>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow-sm border-0 rounded-3 h-100 d-flex flex-column">
+                        <!-- Header -->
+                        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-primary">Mã đơn: @item.OrderCode</span>
+                            <span class="text-muted small">@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</span>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="card-body flex-grow-1">
+                            @* <p class="mb-1"><strong>Mã đơn:</strong> @item.OrderCode</p>
+                            <p class="mb-1"><strong>Ngày đặt:</strong> @item.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+
+                            <hr /> *@
+                            @if (item.MomoInfos != null && item.MomoInfos.Any())
+                            {
+                                <p class="mb-1"><strong>Mã MoMo OrderId:</strong> @item.MomoInfos.First().MomoOrderId</p>
+                            }
+
+                            <p class="mb-1"><strong>Khách hàng:</strong> @item.FullName</p>
+                            <p class="mb-1"><strong>Email:</strong> @item.UserEmail</p>
+                            <p class="mb-1"><strong>SĐT:</strong> @item.Phone</p>
+
+                            <hr />
+
+                            <p class="mb-1"><strong>Địa chỉ:</strong></p>
+                            <p class="mb-0 ps-3">📍 @item.StreetAddress</p>
+                            <p class="mb-0 ps-3">Phường/Xã: @item.Ward</p>
+                            <p class="mb-0 ps-3">Quận/Huyện: @item.District</p>
+                            <p class="mb-0 ps-3">Thành phố: @item.City</p>
+
+                            <hr />
+
+                            <p class="mb-1"><strong>Mã giảm giá:</strong> @item.CouponCode</p>
+                            <p class="mb-1"><strong>Phí vận chuyển:</strong> @item.ShippingFee.ToString("N0") đ</p>
+
+                            @if (item.MomoInfos != null && item.MomoInfos.Any())
+                            {
+                                <p class="mb-1">
+                                    <strong>Số tiền đã thanh toán:</strong>
+                                    @item.MomoInfos.First().Amount.ToString("N0") đ
+                                </p>
+                            }
+                            else
+                            {
+                                <p class="mb-1">
+                                    <strong>Số tiền phải trả:</strong>
+                                    @item.TotalAmount.ToString("N0") đ
+                                </p>
+                            }
+
+                            <p class="mb-0">
+                                <strong>Trạng thái:</strong>
+                                @switch (item.Status)
+                                {
+                                    case OrderStatus.Pending:
+                                        <span class="badge bg-warning text-dark">Chờ xử lý</span>
+                                        ; break;
+                                    case OrderStatus.Paid:
+                                        <span class="badge bg-success">Đã thanh toán</span>
+                                        ; break;
+                                    case OrderStatus.Confirmed:
+                                        <span class="badge bg-info text-dark">Đã xác nhận</span>
+                                        ; break;
+                                    case OrderStatus.Shipping:
+                                        <span class="badge bg-primary">Đang giao</span>
+                                        ; break;
+                                    case OrderStatus.Completed:
+                                        <span class="badge bg-success">Hoàn tất</span>
+                                        ; break;
+                                    case OrderStatus.Cancelled:
+                                        <span class="badge bg-danger">Đã hủy</span>
+                                        ; break;
+                                }
+                            </p>
+                        </div>
+
+
+                        <!-- Footer -->
+                        <div class="card-footer bg-white text-end">
+                            @if (item.Status != OrderStatus.Completed)
+                            {
+                                <!-- Cho phép hủy đơn -->
+                                <form asp-action="CancelOrder" asp-controller="Account" method="post" asp-route-ordercode="@item.OrderCode" class="d-inline">
+                                    <button onclick="return confirm('Bạn có chắc chắn muốn hủy đơn này?')"
+                                            type="submit"
+                                            class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                        <i class="bi bi-x-lg"></i> Hủy đơn
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <!-- Không thể hủy -->
+                                <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" disabled>
+                                    <i class="bi bi-ban"></i> Không thể hủy
+                                </button>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

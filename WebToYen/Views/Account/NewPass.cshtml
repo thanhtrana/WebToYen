@@ -1,0 +1,41 @@
+﻿@model WebToYen.Models.ViewModel.ResetPasswordViewModel
+@{
+    ViewData["Title"] = "Tạo Mật Khẩu Mới";
+}
+
+<div class="layout-account">
+    <div class="container">
+        <div class="row">
+            <div class="bg-white p-4 rounded shadow-sm">
+                <div class="head-login-title mb-3">
+                    <h1 class="text-center account-title">Tạo Mật Khẩu Mới</h1>
+                </div>
+
+                <form asp-action="ResetPassword" asp-controller="Account" method="post">
+                    @Html.HiddenFor(m => m.Email)
+                    @Html.HiddenFor(m => m.Token)
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="NewPassword" class="form-label"></label>
+                        <input asp-for="NewPassword" class="form-control" placeholder="Nhập mật khẩu mới" />
+                        <span asp-validation-for="NewPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <input asp-for="ConfirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Đặt lại mật khẩu</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

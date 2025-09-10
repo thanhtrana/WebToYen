@@ -1,0 +1,120 @@
+﻿@*
+    Header đẹp và rõ ràng cho Admin Area
+*@
+
+<style>
+    .navbar-nav .nav-link {
+        padding: 0.5rem 1rem;
+        transition: background-color 0.2s ease;
+        border-radius: 4px;
+    }
+
+        .navbar-nav .nav-link:hover {
+            background-color: #f8f9fa;
+        }
+
+        .navbar-nav .nav-link.active {
+            background-color: #0d6efd;
+            color: #fff !important;
+        }
+
+            .navbar-nav .nav-link.active i {
+                color: #fff;
+            }
+</style>
+
+<section id="header" class="bg-white shadow-sm mb-3">
+    <div class="container py-2">
+        <div class="d-flex justify-content-between align-items-center">
+            <!-- Logo hoặc tên hệ thống -->
+            <div class="d-flex align-items-center">
+                <i class="bi bi-speedometer2 fs-3 text-primary me-2"></i>
+                <h5 class="mb-0 fw-bold text-primary">Admin Dashboard</h5>
+            </div>
+
+            <!-- Tài khoản / đăng xuất -->
+            <div>
+                <a asp-area="Identity" asp-page="/Account/Manage/Index" class="btn btn-outline-primary btn-sm me-2">
+                    <i class="bi bi-person-circle"></i> Tài khoản
+                </a>
+                <a asp-area="Identity" asp-page="/Account/Logout" class="btn btn-outline-danger btn-sm">
+                    <i class="bi bi-box-arrow-right"></i> Đăng xuất
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-0" />
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#adminNavbar" aria-controls="adminNavbar"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="adminNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-1 @(ViewContext.RouteData.Values["controller"]?.ToString() == "Category" ? "active text-white bg-primary" : "")" asp-area="Admin" asp-controller="Category" asp-action="Index">
+                            <i class="bi bi-tags"></i> <span>Danh Mục</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-1 @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active text-white bg-primary" : "")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                            <i class="bi bi-tags"></i> <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-1 @(ViewContext.RouteData.Values["controller"]?.ToString() == "Product" ? "active text-white bg-primary" : "")" asp-area="Admin" asp-controller="Product" asp-action="Index">
+                            <i class="bi bi-box-seam"></i> <span>Sản Phẩm</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-1 @(ViewContext.RouteData.Values["controller"]?.ToString() == "Order" ? "active text-white bg-primary" : "")" asp-area="Admin" asp-controller="Order" asp-action="Index">
+                            <i class="bi bi-receipt"></i> <span>Đơn Hàng</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-1 @(ViewContext.RouteData.Values["controller"]?.ToString() == "User" ? "active text-white bg-primary" : "")" asp-area="Admin" asp-controller="User" asp-action="Index">
+                            <i class="bi bi-people"></i> <span>Tài Khoản</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-1 @(ViewContext.RouteData.Values["controller"]?.ToString() == "Role" ? "active text-white bg-primary" : "")" asp-area="Admin" asp-controller="Role" asp-action="Index">
+                            <i class="bi bi-shield-lock"></i> <span>Phân Quyền</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-1 @(ViewContext.RouteData.Values["controller"]?.ToString() == "Banner" ? "active text-white bg-primary" : "")" asp-area="Admin" asp-controller="Banner" asp-action="Index">
+                            <i class="bi bi-image"></i> <span>Ảnh Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-1 @(ViewContext.RouteData.Values["controller"]?.ToString() == "Contact" ? "active text-white bg-primary" : "")" asp-area="Admin" asp-controller="Contact" asp-action="Index">
+                            <i class="bi bi-envelope"></i> <span>Liên Hệ</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-1 @(ViewContext.RouteData.Values["controller"]?.ToString() == "Review" ? "active text-white bg-primary" : "")" asp-area="Admin" asp-controller="Review" asp-action="Index">
+                            <i class="bi bi-chat-left-text"></i> <span>Review</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-1 @(ViewContext.RouteData.Values["controller"]?.ToString() == "Shipping" ? "active text-white bg-primary" : "")" asp-area="Admin" asp-controller="Shipping" asp-action="Index">
+                            <i class="bi bi-chat-left-text"></i> <span>Phí Vận Chuyển</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-1 @(ViewContext.RouteData.Values["controller"]?.ToString() == "Shipping" ? "active text-white bg-primary" : "")" asp-area="Admin" asp-controller="Coupon" asp-action="Index">
+                            <i class="bi bi-chat-left-text"></i> <span>Mã Giảm Giá</span>
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+</section>

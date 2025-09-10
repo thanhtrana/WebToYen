@@ -1,0 +1,167 @@
+﻿@model IEnumerable<Promotion>
+
+@{
+    ViewData["Title"] = "Danh sách khuyến mãi";
+    var pager = ViewBag.Pager as WebToYen.Models.Paginate;
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<section class="space"></section>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Danh sách khuyến mãi</h3>
+    <a asp-action="Create" class="btn btn-primary">+ Thêm khuyến mãi</a>
+</div>
+
+<table class="table table-bordered table-hover align-middle text-center" id="myTable">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Tên</th>
+            <th>Mã giảm giá</th>
+            <th>Mô tả</th>
+            <th>Số lượng</th>
+            <th>Loại giảm</th>
+            <th>Giá trị</th>
+            <th>Ngày bắt đầu</th>
+            <th>Ngày kết thúc</th>
+            <th>Còn</th>
+
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+            <th></th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.PromotionId</td>
+                <td>@item.Name</td>
+                <td>@item.Code</td>
+                <td>@item.Description</td>
+                <td>@item.Quantity</td>
+                <td>
+                    @(item.DiscountType == WebToYen.Models.DiscountType.Percent ? "Phần trăm" : "Số tiền")
+                </td>
+
+                <td>
+                    @if (item.DiscountType == WebToYen.Models.DiscountType.Percent)
+                    {
+                        @($"{item.DiscountValue} %")
+                    }
+                    else
+                    {
+                        @($"{item.DiscountValue:N0} đ")
+                    }
+                </td>
+                <td>@item.StartDate.ToString("dd/MM/yyyy")</td>
+                <td>@item.EndDate.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @if (item.EndDate.Date < DateTime.Now.Date)
+
+                    {
+                        <span class="badge bg-danger">Hết hạn</span>
+                    }
+                    else
+                    {
+                        var daysRemaining = (item.EndDate.Date - DateTime.Now.Date).Days;
+                        if (daysRemaining == 0)
+                        {
+                            <span class="badge bg-warning text-dark">Hôm nay</span>
+                        }
+                        else if (daysRemaining <= 3)
+                        {
+                            <span class="badge bg-danger">@daysRemaining ngày nữa</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-info">@daysRemaining ngày nữa</span>
+                        }
+                    }
+                </td>
+
+                <td>
+                    @if (item.IsActive)
+                    {
+                        <span class="badge bg-success">Đang hoạt động</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Ngừng</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.PromotionId"
+                       class="btn btn-sm btn-outline-primary">Sửa</a>
+                </td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@item.PromotionId"
+                       class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('Bạn có chắc muốn xóa khuyến mãi này?');">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<partial name="_Paging" model="pager" />
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#myTable').DataTable({
+                responsive: true,
+                paging: false,
+                info: false,
+                lengthChange: false,
+                searching: true,
+                language: {
+                    search: "🔍 Tìm kiếm:",
+                    zeroRecords: "Không tìm thấy dữ liệu phù hợp",
+                    infoEmpty: "",
+                    infoFiltered: ""
+                },
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'copyHtml5',
+                        text: '📋 Copy',
+                        className: 'btn btn-secondary btn-sm'
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: '📄 CSV',
+                        className: 'btn btn-secondary btn-sm'
+                    },
+                    {
+                        extend: 'excelHtml5',
+                        text: '📊 Excel',
+                        className: 'btn btn-secondary btn-sm'
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        text: '📝 PDF',
+                        className: 'btn btn-secondary btn-sm'
+                    },
+                    {
+                        extend: 'print',
+                        text: '🖨️ In',
+                        className: 'btn btn-secondary btn-sm'
+                    }
+                ]
+            });
+        });
+    </script>
+}
+
+
+
+

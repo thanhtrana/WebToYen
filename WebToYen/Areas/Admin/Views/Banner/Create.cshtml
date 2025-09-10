@@ -1,0 +1,84 @@
+﻿@model WebToYen.Models.Banner
+@{
+    ViewData["Title"] = "Tạo Sản Phẩm Mới";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm rounded-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">@ViewData["Title"]</h4>
+        </div>
+        <div class="card-body">
+            @if (TempData["error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["error"]</div>
+            }
+
+            <form asp-action="Create" asp-controller="Banner" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="BannerName" class="form-label">Tên</label>
+                    <input asp-for="BannerName" class="form-control" />
+                    <span asp-validation-for="BannerName" class="text-danger" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Status" class="form-label">Hiển thị / Ẩn</label>
+                    <select asp-for="Status" class="form-control">
+                        <option value="1">Hiển thị</option>
+                        <option value="0">Ẩn</option>
+
+                    </select>
+                    <span asp-validation-for="Status" class="text-danger" />
+                </div>
+
+
+
+                <div class="mb-3 mt-3">
+                    <label class="form-label">Ảnh</label>
+                    <input name="ImageUploads" class="form-control" type="file" multiple onchange="previewImages(this)" />
+                    <div id="preview-container" class="mt-2 d-flex flex-wrap gap-2"></div>
+                </div>
+
+
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" asp-controller="Banner" class="btn btn-secondary">← Quay lại</a>
+                    <button type="submit" class="btn btn-primary">Tạo mới</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+
+    <script src="/ckeditor/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace("Description");
+
+        function previewImages(input) {
+            const container = document.getElementById("preview-container");
+            container.innerHTML = "";
+
+            if (input.files && input.files.length > 0) {
+                Array.from(input.files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = e => {
+                        const img = document.createElement("img");
+                        img.src = e.target.result;
+                        img.style.height = "100px";
+                        img.style.marginRight = "10px";
+                        img.style.border = "1px solid #ccc";
+                        img.style.padding = "2px";
+                        img.style.borderRadius = "4px";
+                        container.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+        }
+    </script>
+}

@@ -1,0 +1,112 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Tài Khoản -CiCi-Thượng Đình Yến</title>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap"
+          rel="stylesheet" />
+    <link rel="stylesheet" href="~/themify-icons/themify-icons.css" />
+    <link rel="stylesheet" href="~/bootstrap-5.3.6-dist/css/bootstrap.css" />
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/resposive.css" />
+    <link rel="stylesheet" href="~/css/style.css" />
+    <link rel="stylesheet" href="~/css/to-yen.css" />
+    <link rel="stylesheet" href="~/css/product.css" />
+    <link href="~/css/cart.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/login.css" />
+    <link rel="stylesheet" href="~/css/register.css" />
+    <link rel="stylesheet" href="~/css/contact.css" />
+
+</head>
+<body>
+
+    <!-- ✅ Gắn _Header.cshtml tại đây -->
+    @Html.Partial("_Header")
+
+            @RenderBody()
+
+
+
+    <!-- Gắn footer nếu có -->
+    @Html.Partial("_Footer")
+
+
+    @RenderSection("Scripts", required: false)
+
+
+
+    <!-- Modal AddToCart (ẩn, chỉ show khi thêm sản phẩm) -->
+    @await Component.InvokeAsync("AddToCart")
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="~/bootstrap-5.3.6-dist/js/bootstrap.js"></script>
+    <script src="~/js/search.js"></script>
+    <script src="~/js/containerProduct.js"></script>
+    <script src="~/js/HomeProductView.js"></script>
+    <script src="~/js/MiniCart.js"></script>
+    <script src="~/js/site.js"></script>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    @* <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> *@
+
+    @* <script>
+        $(function(){
+            var message = @Html.Raw(Json.Serialize(TempData["success"]));
+            if (message)
+            {
+                Swal.fire({
+                icon: 'success',
+                title: 'Thành công',
+                text: message
+                });
+              }
+
+        });
+
+    </script> *@
+
+    <script>
+                document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("modalAddComplete");
+            const closeBtn = document.getElementById("modalAddComplete-close");
+
+            // Nếu TempData báo thêm giỏ hàng => show modal
+            if (modal && modal.dataset.show === "true") {
+                modal.classList.add("show");
+            }
+
+            // Đóng modal khi nhấn nút X
+            if (closeBtn) {
+                closeBtn.addEventListener("click", function () {
+                    modal.classList.remove("show");
+                });
+            }
+
+            // Đóng modal khi click ra ngoài
+            window.addEventListener("click", function (event) {
+                if (event.target === modal) {
+                    modal.classList.remove("show");
+                }
+            });
+        });
+
+
+    </script>
+
+
+
+</body>
+</html>
+

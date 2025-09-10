@@ -1,0 +1,121 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/morris.js/0.5.1/morris.css">
+<section class="space mb-4"></section>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">📊 Thống kê tổng quan</h2>
+</div>
+
+<div class="row g-4">
+    <!-- Sản phẩm -->
+    <div class="col-md-3">
+        <div class="card text-white bg-primary shadow-lg rounded-3 h-100">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <i class="bi bi-box-seam display-4"></i>
+                </div>
+                <h3 class="card-title fw-bold">@ViewBag.CountProduct</h3>
+                <p class="card-text">Sản phẩm</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Đơn hàng -->
+    <div class="col-md-3">
+        <div class="card text-white bg-success shadow-lg rounded-3 h-100">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <i class="bi bi-cart-check display-4"></i>
+                </div>
+                <h3 class="card-title fw-bold">@ViewBag.CountOrder</h3>
+                <p class="card-text">Đơn hàng</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh mục -->
+    <div class="col-md-3">
+        <div class="card text-white bg-warning shadow-lg rounded-3 h-100">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <i class="bi bi-tags display-4"></i>
+                </div>
+                <h3 class="card-title fw-bold">@ViewBag.CountCategory</h3>
+                <p class="card-text">Danh mục</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Người dùng -->
+    <div class="col-md-3">
+        <div class="card text-white bg-danger shadow-lg rounded-3 h-100">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <i class="bi bi-people display-4"></i>
+                </div>
+                <h3 class="card-title fw-bold">@ViewBag.CountUser</h3>
+                <p class="card-text">Người dùng</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <p>Thong Ke</p>
+    <div id="myfirstchart" style="height: 250px;"></div>
+</div>
+
+@section Scripts{
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/raphael/2.1.0/raphael-min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/morris.js/0.5.1/morris.min.js"></script>
+    <script>
+          $(document).ready(function() {
+
+                        var ChartMorris = new Morris.Line({
+                        element: 'myfirstchart',
+                        data: chartData,
+                        xkey:'date',
+                        xLabelFormat: function(x){
+                            return new Date(x).toLocaleDateString();
+                        },
+                        ykeys:['sold','quantity','revenue','profit'],
+                      labels: ["Đơn hàng", "Số lượng bán ra", "Doanh thu", "Lợi nhuận"]
+                    } );
+
+
+
+
+              $.ajax({
+                  url:"@Url.Action("GetChartData","Dashboard")",
+                  type: "POST",
+                  dataType: "json",
+                  success: function(data) {
+                      if (data){
+
+                      var chartData = data.map(function (item){
+                        return {
+                            date: item.date,
+                            sold: item.sold,
+                            quantity: item.quantity,
+                            revenue: item.revenue, // ✅ thêm dòng này
+                            profit: item.profit
+                        };
+                      });
+                      }else{
+                          console.warn("No data received for Morris chart update.");
+                          ChartMorris.setData([]);
+                      }
+
+
+                  },
+                  error: function(error){
+                      console.error("Error fetching data:",error);
+                  }
+              });
+          });
+    </script>
+
+}

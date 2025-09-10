@@ -1,0 +1,42 @@
+﻿@model WebToYen.Models.Paginate
+
+@if (Model != null && Model.TotalPages > 1)
+{
+    <nav aria-label="Phân trang">
+        <ul class="pagination justify-content-center">
+
+            @* Nút đầu tiên & trước *@
+            <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="1" title="Trang đầu">
+                    <i class="bi bi-chevron-double-left"></i> Đầu
+                </a>
+            </li>
+            <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.CurrentPage - 1)" title="Trang trước">
+                    <i class="bi bi-chevron-left"></i> Trước
+                </a>
+            </li>
+
+            @* Danh sách số trang *@
+            @for (int p = Model.StartPage; p <= Model.EndPage; p++)
+            {
+                <li class="page-item @(p == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@p">@p</a>
+                </li>
+            }
+
+            @* Nút tiếp & cuối *@
+            <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.CurrentPage + 1)" title="Trang sau">
+                    Sau <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+            <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.TotalPages)" title="Trang cuối">
+                    Cuối <i class="bi bi-chevron-double-right"></i>
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+}

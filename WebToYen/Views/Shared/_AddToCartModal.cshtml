@@ -1,0 +1,63 @@
+﻿@model IEnumerable<WebToYen.Models.Product>
+
+
+
+@foreach (var item in Model)
+{
+    <div class="container-home-pdt-btn">
+        <div class="cn-top-pdt-card">
+            <a class="cn-top-pdt-card-img"
+               asp-action="Details" asp-controller="product" asp-route-id="@item.ProductId">
+                <img src="@Url.Content("~/media/products/" + item.ProductImages.FirstOrDefault(p => p.IsPrimary)?.ImageUrl)" alt="@item.Name" />
+
+                <div class="img-overlay"></div>
+            </a>
+        </div>
+        <div class="cn-top-pdt-text">
+            <h3 class="cn-top-pdt-h">
+                <a href="" class="cn-top-pdt-name">
+                    @item.Name
+                </a>
+            </h3>
+            <div class="cn-top-pdt-star">
+                <a class="pdt-star">
+                    <i class="bi bi-star"></i>
+                    <i class="bi bi-star"></i>
+                    <i class="bi bi-star"></i>
+                    <i class="bi bi-star"></i>
+                    <i class="bi bi-star"></i>
+                </a>
+            </div>
+            <div class="cn-top-pdt-price">
+                <p class="pdt-price">
+                    <span class="span-price"> @item.Price.ToString("N0") đ </span>
+                </p>
+            </div>
+            <div class="cn-top-pdt-buy">
+                <div class="cn-top-pdt-buy">
+                    @if (item.Stock > 0)  @* kiểm tra còn hàng *@
+                    {
+                        <a asp-action="Add" asp-controller="Cart" asp-route-id="@item.ProductId" method="post"
+                           class="cn-btn-buy btn mb-2 mb-md-0">
+                            <span> Thêm vào giỏ </span>
+                            <div class="icon cn-btn-icon d-flex align-items-center justify-content-center">
+                                <i class="bi bi-cart3"></i>
+                            </div>
+                        </a>
+
+
+
+                    }
+                    else
+                    {
+                        <button class="cn-btn-buy-none btn btn-danger mb-2 mb-md-0" disabled>
+                            Hết hàng
+                        </button>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+</div>

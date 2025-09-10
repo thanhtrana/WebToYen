@@ -1,0 +1,31 @@
+﻿@model WebToYen.Models.Order
+
+<div class="container">
+    <h2 class="text-center">Thông tin thanh toán</h2>
+
+    <div class="alert alert-success">
+        <h4>Đơn hàng của bạn đã được ghi nhận!</h4>
+        <p><strong>Mã đơn hàng:</strong> @Model.OrderCode</p>
+        <p><strong>Tổng thanh toán:</strong> @Model.TotalAmount.ToString("N0") đ</p>
+        <p><strong>Phương thức:</strong> @Model.PaymentMethod</p>
+
+        @if (Model.PaymentMethod == "COD")
+        {
+            <p class="text-muted">Đơn hàng đã được đặt thành công! Chờ nhân viên xác nhận.</p>
+        }
+        else if (Model.PaymentMethod == "MoMo")
+        {
+            <p class="text-muted">Thanh toán qua MoMo đã thành công.</p>
+        }
+        else if (Model.PaymentMethod == "VNPay")
+        {
+            <p class="text-muted">Thanh toán qua VNPay đã thành công.</p>
+        }
+    </div>
+
+    <div class="text-center">
+        <a asp-controller="Account" asp-action="History" class="btn btn-outline-secondary">
+            ⬅ Xem lịch sử đơn hàng
+        </a>
+    </div>
+</div>

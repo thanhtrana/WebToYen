@@ -1,0 +1,122 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@* @model IEnumerable<WebToYen.Models.Product> *@
+
+    <partial name="_BannerPartial" />
+
+    <!-- start best seller section -->
+    <section id="bestsellect">
+      <div class="container">
+        <div class="best-head mt-4">
+          <div class="row best-head-title">
+            <div class="best-head-text">
+              <h2 class="best-head-text-h2 col-12 col-sm-12 col-lg-12">
+                <span> Sản phẩm nổi bật </span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="row row-0">
+            <div class="col-6 col-sm-3 col-md-3 col-lg-3 mt-2">
+              <div class="best-head-product text-center d-block">
+                        <!-- Yến Chưng Sẵn -->
+                        <a class="item" asp-controller="Product" asp-action="CategoryByParent" asp-route-id="1007">
+                            <img class="best-img" src="./image/yen-chung-san.webp" alt="" />
+                            <span> Yến Chưng Sẵn </span>
+                        </a>
+
+              </div>
+            </div>
+            <div class="col-6 col-sm-3 col-md-3 col-lg-3 mt-2">
+              <div class="best-head-product text-center d-block">
+                        <!-- Yến Khô -->
+                        <a class="item" asp-controller="Product" asp-action="CategoryByParent" asp-route-id="1005">
+                            <img class="best-img" src="/image/yen-kho.webp" alt="" />
+                            <span> Yến Khô </span>
+                        </a>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3 col-md-3 col-lg-3 mt-2">
+              <div class="best-head-product text-center d-block">
+                        <!-- Yến Chưng Tươi -->
+                        <a class="item" asp-controller="Product" asp-action="CategoryByParent" asp-route-id="1006">
+                            <img class="best-img" src="/image/yen-chung-tuoi.webp" alt="" />
+                            <span> Yến Chưng Tươi </span>
+                        </a>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3 col-md-3 col-lg-3 mt-2">
+              <div class="best-head-product text-center d-block">
+                        <!-- Set Quà Cao Cấp -->
+                        <a class="item" asp-controller="Product" asp-action="CategoryByParent" asp-route-id="1007">
+                            <img class="best-img" src="/image/set-qua-cao-cap1.webp" alt="" />
+                            <span> Set quà cao cấp </span>
+                        </a>
+              </div>
+            </div>
+          </div>
+        </div>-
+      </div>
+    </section>
+    <!-- end best seller section -->
+
+    <!-- start container section -->
+
+    <section class="space"></section>
+
+     @await Component.InvokeAsync("SalePartialProducts");
+
+    <section class="space"></section>
+
+@await Component.InvokeAsync("SetQuaBieu")
+
+<section class="space"></section>
+
+
+@await Component.InvokeAsync("YenChungTuoi")
+
+    <section class="space"></section>
+
+@await Component.InvokeAsync("YenBien")
+
+    <section class="space"></section>
+
+@await Component.InvokeAsync("YenDao")
+
+    <section class="space"></section>
+
+@await Component.InvokeAsync("SanPhamKhac")
+
+    <section class="space"></section>
+
+
+    <!-- end container section -->
+@if (TempData["AddedToCart"] != null)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("modalAddComplete");
+            if (modal) {
+                modal.classList.add("show");
+
+                const closeBtn = document.getElementById("modalAddComplete-close");
+                closeBtn?.addEventListener("click", function () {
+                    modal.classList.remove("show");
+                });
+
+                window.addEventListener("click", function (event) {
+                    if (event.target === modal) {
+                        modal.classList.remove("show");
+                    }
+                });
+            }
+        });
+    </script>
+}
+@section Scripts {
+    <script src="~/js/time.js"></script>
+}
+
+

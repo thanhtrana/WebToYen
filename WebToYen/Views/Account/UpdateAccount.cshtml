@@ -1,0 +1,164 @@
+﻿@model WebToYen.Models.ViewModel.UpdateAccountViewModel
+
+<div class="container my-5">
+    <h2 class="mb-4">Cập nhật tài khoản</h2>
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">Thông tin cá nhân</div>
+        <div class="card-body">
+
+            <form asp-action="UpdateAccount" method="post" class="row g-3">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <!-- Thông tin cá nhân -->
+                <div class="col-md-6">
+                    <label asp-for="FullName" class="form-label"></label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+
+        <!-- Địa chỉ -->
+
+                <div class="row g-3">
+                    <!-- Tỉnh/Thành phố -->
+                    <div class="col-md-4">
+                        <label for="tinh" class="form-label">Tỉnh/Thành phố</label>
+                        <select class="form-select" id="tinh" name="City" required>
+                            <option value="">-- Chọn Tỉnh/Thành phố --</option>
+                        </select>
+                    </div>
+
+                    <!-- Quận/Huyện -->
+                    <div class="col-md-4">
+                        <label for="quan" class="form-label">Quận/Huyện</label>
+                        <select class="form-select" id="quan" name="District" required>
+                            <option value="">-- Chọn Quận/Huyện --</option>
+                        </select>
+                    </div>
+
+                    <!-- Phường/Xã -->
+                    <div class="col-md-4">
+                        <label for="phuong" class="form-label">Phường/Xã</label>
+                        <select class="form-select" id="phuong" name="Ward" required>
+                            <option value="">-- Chọn Phường/Xã --</option>
+                        </select>
+                    </div>
+
+                    <!-- Địa chỉ -->
+                    <div class="col-12">
+                        <label for="streetAddress" class="form-label">Địa chỉ (Số nhà, tên đường)</label>
+                        <input type="text" class="form-control" id="streetAddress" name="StreetAddress" required />
+                    </div>
+
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn btn-primary">Lưu thông tin</button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+        <!-- Đổi mật khẩu -->
+    <div class="card">
+        <div class="card-header bg-warning text-dark">Đổi mật khẩu</div>
+            <div class="card-body">
+                    <form asp-action="ChangePassword" method="post" class="row g-3">
+
+                        <div class="col-md-6">
+                            <label asp-for="CurrentPassword" class="form-label"></label>
+                            <input asp-for="CurrentPassword" class="form-control" />
+                            <span asp-validation-for="CurrentPassword" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="NewPassword" class="form-label"></label>
+                            <input asp-for="NewPassword" class="form-control" />
+                            <span asp-validation-for="NewPassword" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmPassword" class="form-label"></label>
+                            <input asp-for="ConfirmPassword" class="form-control" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-12 text-end">
+                            <button type="submit" class="btn btn-primary">Cập nhật</button>
+                        </div>
+                    </form>
+            </div>
+       
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+
+
+
+    <script>
+         // link JSON toàn bộ Tỉnh/Quận/Phường VN
+        const apiUrl = "https://raw.githubusercontent.com/madnh/hanhchinhvn/master/dist/tinh_tp.json";
+        const quanUrl = "https://raw.githubusercontent.com/madnh/hanhchinhvn/master/dist/quan_huyen.json";
+        const phuongUrl = "https://raw.githubusercontent.com/madnh/hanhchinhvn/master/dist/xa_phuong.json";
+
+        let tinhSelect = document.getElementById("tinh");
+        let quanSelect = document.getElementById("quan");
+        let phuongSelect = document.getElementById("phuong");
+
+        let tinhData = {}, quanData = {}, phuongData = {};
+
+        // Load dữ liệu
+        Promise.all([
+            fetch(apiUrl).then(res => res.json()),
+            fetch(quanUrl).then(res => res.json()),
+            fetch(phuongUrl).then(res => res.json())
+        ]).then(([tinh, quan, phuong]) => {
+            tinhData = tinh;
+            quanData = quan;
+            phuongData = phuong;
+
+            // Load tỉnh
+            for (const [code, item] of Object.entries(tinhData)) {
+                tinhSelect.innerHTML += `<option data-code="${code}" value="${item.name}">${item.name}</option>`;
+            }
+        });
+
+        // Khi chọn tỉnh
+        tinhSelect.addEventListener("change", function () {
+            quanSelect.innerHTML = `<option value="">-- Chọn Quận/Huyện --</option>`;
+            phuongSelect.innerHTML = `<option value="">-- Chọn Phường/Xã --</option>`;
+
+            // Lấy code tỉnh (để lọc quận)
+            const selectedCode = this.options[this.selectedIndex].getAttribute("data-code");
+
+            for (const [code, item] of Object.entries(quanData)) {
+                if (item.parent_code === selectedCode) {
+                    quanSelect.innerHTML += `<option data-code="${code}" value="${item.name}">${item.name}</option>`;
+                }
+            }
+        });
+
+        // Khi chọn quận
+        quanSelect.addEventListener("change", function () {
+            phuongSelect.innerHTML = `<option value="">-- Chọn Phường/Xã --</option>`;
+
+            // Lấy code quận (để lọc phường)
+            const selectedCode = this.options[this.selectedIndex].getAttribute("data-code");
+
+            for (const [code, item] of Object.entries(phuongData)) {
+                if (item.parent_code === selectedCode) {
+                    phuongSelect.innerHTML += `<option value="${item.name}">${item.name}</option>`;
+                }
+            }
+        });
+    </script>
+
+}

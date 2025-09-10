@@ -1,0 +1,64 @@
+﻿@model IEnumerable<Banner>
+@{
+    ViewData["title"] = "Dashboard";
+    // var pager = ViewBag.Pager as WebToYen.Models.Paginate;
+}
+
+<section class="space"></section>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Dashboard</h3>
+    <a asp-action="Create" asp-controller="Banner" class="btn btn-success btn-sm rounded-pill px-4">+ Thêm</a>
+</div>
+
+<table class="table table-bordered table-hover align-middle text-center" id="myTable">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Tên</th>
+            <th>Hiển thị</th>
+            <th>Ảnh</th>
+            <th>Hành động</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BannerId</td>
+                <td>@item.BannerName</td>
+                <td>@if(item.Status == 1)
+                    {
+                        <span class="text-muted fst-italic">Hiển thị</span>
+                    }
+                    else
+                    {
+                        <span class="text-muted fst-italic">Ẩn</span>
+
+                    }
+
+                </td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.Image))
+                    {
+                        <img src="@Url.Content("~/media/banners/" + item.Image)" width="80" class="rounded" />
+                    }
+                    else
+                    {
+                        <span class="text-muted fst-italic">Không có ảnh</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-controller="Banner" asp-route-id="@item.BannerId" class="btn btn-sm btn-outline-primary rounded-pill px-3">Sửa</a>
+                </td>
+                <td>
+                    <a asp-action="Delete" asp-controller="Banner" asp-route-id="@item.BannerId" class="btn btn-sm btn-outline-danger rounded-pill px-3">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+

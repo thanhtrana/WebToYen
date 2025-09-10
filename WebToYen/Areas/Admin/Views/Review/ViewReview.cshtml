@@ -1,0 +1,169 @@
+﻿@model WebToYen.Models.Review
+@{
+    ViewData["Title"] = $"Chi tiết đánh giá #{Model.Id}";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm rounded-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between">
+            <h5 class="mb-0">Chi tiết đánh giá</h5>
+            <a asp-action="Index" class="btn btn-light btn-sm">← Quay lại</a>
+        </div>
+
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Sản phẩm</dt>
+                <dd class="col-sm-9">@Model.Product?.Name</dd>
+
+                <dt class="col-sm-3">Người đánh giá</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9"><a href="mailto:@Model.Email">@Model.Email</a></dd>
+
+                <dt class="col-sm-3">Số điện thoại</dt>
+                <dd class="col-sm-9">@Model.Phone</dd>
+
+                <dt class="col-sm-3">Số sao</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Rating.HasValue)
+                    {
+                        for (int i = 0; i < Model.Rating.Value; i++)
+                        {
+                            <i class="bi bi-star-fill text-warning"></i>
+                        }
+                        for (int i = Model.Rating.Value; i < 5; i++)
+                        {
+                            <i class="bi bi-star text-secondary"></i>
+                        }
+                    }
+                    else
+                    {
+                        <span class="text-muted">Không đánh giá</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Tiêu đề</dt>
+                <dd class="col-sm-9">@Model.Title</dd>
+
+                <dt class="col-sm-3">Nội dung</dt>
+                <dd class="col-sm-9">@Model.Content</dd>
+
+                <dt class="col-sm-3">Video</dt>
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrEmpty(Model.VideoUrl))
+                    {
+                        <a href="@Model.VideoUrl" target="_blank">@Model.VideoUrl</a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Không có</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Ảnh đính kèm</dt>
+                <dd class="col-sm-9">
+                    @if (Model.ImagePaths != null && Model.ImagePaths.Any())
+                    {
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach (var img in Model.ImagePaths)
+                            {
+                                <img src="@img" class="border rounded" width="120" height="120" style="object-fit:cover;" />
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Không có ảnh</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Ngày tạo</dt>
+                <dd class="col-sm-9">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                <dt class="col-sm-3">Loại</dt>
+                <dd class="col-sm-9">@Model.Type</dd>
+            </dl>
+
+            <div class="d-flex justify-content-end mt-3">
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Xóa đánh giá này?');">
+                    <button type="submit" class="btn btn-danger">Xóa</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Update status
+            $('.select-update-order').change(function () {
+                const status = $(this).val();
+                const orderCode = $('tbody').data('ordercode');
+
+                Swal.fire({
+                    title: 'Đang xử lý...',
+                    allowOutsideClick: false,
+                    didOpen: () => { Swal.showLoading(); }
+                });
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("UpdateOrder")",
+                    data: { status: status, ordercode: orderCode },
+                    success: function (result) {
+                        if (result.success) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Thành công',
+                                text: 'Cập nhật đơn hàng thành công!',
+                                confirmButtonText: 'OK'
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Thất bại',
+                                text: result.message || 'Không thể cập nhật đơn hàng.',
+                                confirmButtonText: 'OK'
+                            });
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Lỗi',
+                            text: 'Đã xảy ra lỗi khi gửi yêu cầu.',
+                            confirmButtonText: 'OK'
+                        });
+                        console.error("Lỗi update order: ", error);
+                    }
+                });
+            });
+
+            // DataTables
+            $('#myTable').DataTable({
+                responsive: true,
+                paging: false,
+                info: false,
+                lengthChange: false,
+                searching: false,
+                language: {
+                    search: "🔍 Tìm kiếm:",
+                    zeroRecords: "Không tìm thấy dữ liệu phù hợp",
+                    infoEmpty: "",
+                    infoFiltered: ""
+                },
+                dom: 'Bfrtip',
+                buttons: [
+                    { extend: 'pdfHtml5', text: '📝 PDF', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'print', text: '🖨️ In', className: 'btn btn-secondary btn-sm' }
+                ]
+            });
+        });
+    </script>
+}
+

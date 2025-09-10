@@ -1,0 +1,77 @@
+﻿@model WebToYen.Models.ProductQuantity
+
+@{
+    ViewData["Title"] = "Thêm số lượng sản phẩm";
+}
+
+<section class="space"></section>
+
+<div class="card shadow p-4">
+    <h4 class="mb-3">Nhập thêm số lượng</h4>
+    <h6>Sản phẩm: <span class="text-primary">@ViewBag.ProductName</span></h6>
+
+    <form asp-action="AddQuantity" asp-controller="Product" method="post">
+        <input type="hidden" asp-for="ProductId" />
+
+        <div class="mb-3">
+            <label asp-for="Quantity" class="form-label"></label>
+            <input value="1" asp-for="Quantity" class="form-control" />
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success rounded-pill px-4">💾 Lưu</button>
+        <a asp-action="Index" class="btn btn-secondary rounded-pill px-4">⬅ Quay lại</a>
+    </form>
+
+    @* Hiển thị bản ghi vừa thêm *@
+    @if (ViewBag.NewQuantity != null)
+    {
+        var newQty = (WebToYen.Models.ProductQuantity)ViewBag.NewQuantity;
+        <div class="alert alert-success mt-3">
+            <h6>Bản ghi vừa thêm:</h6>
+            <p>QuantityId: <strong>@newQty.QuantityId</strong></p>
+            <p>Số lượng: <strong>@newQty.Quantity</strong></p>
+            <p>Ngày thêm: <strong>@newQty.DateTime.ToString("dd/MM/yyyy HH:mm")</strong></p>
+        </div>
+    }
+
+    @* Hiển thị tất cả lịch sử quantity trước đó *@
+    @if (ViewBag.QuantityHistory != null)
+    {
+        var history = (List<WebToYen.Models.ProductQuantity>)ViewBag.QuantityHistory;
+        if (history.Any())
+        {
+            int totalQuantity = history.Sum(q => q.Quantity);
+            <div class="mt-4">
+                <h6>Lịch sử nhập kho:</h6>
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Ngày thêm</th>
+                            <th>Số lượng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var q in history)
+                        {
+                            <tr>
+                                <td>@q.DateTime.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>@q.Quantity</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td><strong>Tổng cộng</strong></td>
+                            <td><strong>@totalQuantity</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        }
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,206 @@
+﻿@model Shipping
+
+@{
+    ViewData["Title"] = "Quản lý phí vận chuyển";
+}
+
+<section class="space"></section>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Tạo phí ship cho địa phương</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <!-- Tỉnh -->
+                        <div class="mb-3">
+                            <label for="tinh" class="form-label">Tỉnh/Thành phố</label>
+                            <select class="form-select" id="tinh" name="City" required>
+                                <option value="">-- Chọn Tỉnh/Thành phố --</option>
+                            </select>
+                        </div>
+
+                        <!-- Quận/Huyện -->
+                        <div class="mb-3">
+                            <label for="quan" class="form-label">Quận/Huyện</label>
+                            <select class="form-select" id="quan" name="District" required>
+                                <option value="">-- Chọn Quận/Huyện --</option>
+                            </select>
+                        </div>
+
+                        <!-- Phường/Xã -->
+                        <div class="mb-3">
+                            <label for="phuong" class="form-label">Phường/Xã</label>
+                            <select class="form-select" id="phuong" name="Ward" required>
+                                <option value="">-- Chọn Phường/Xã --</option>
+                            </select>
+                        </div>
+
+                        <!-- Giá Ship -->
+                        <div class="mb-3">
+                            <label for="Price" class="form-label">Phí Ship (VNĐ)</label>
+                            <input asp-for="Price" class="form-control" id="price-shipping" name="Price" min="0" required />
+                        </div>
+
+                        <!-- Nút -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-add-shipping">💾 Lưu phí ship</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h4 class="mb-3">Danh sách phí vận chuyển</h4>
+            <table id="myTable" class="table table-bordered table-hover align-middle text-center">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Id</th>
+                        <th>Tỉnh/Thành phố</th>
+                        <th>Quận/Huyện</th>
+                        <th>Phường/Xã</th>
+                        <th>Phí Ship (VNĐ)</th>
+                        @* <th>Trạng thái</th> *@
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in ViewBag.Shippings)
+                    {
+                        <tr>
+                            <td>@item.ShippingId</td>
+                            <td>@item.City</td>
+                            <td>@item.District</td>
+                            <td>@item.Ward</td>
+                            <td>@string.Format("{0:N0} đ", item.Price)</td>
+                            @* <td>
+                                @if (item.IsActive)
+                                {
+                                    <span class="badge bg-success">Đang áp dụng</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Tạm dừng</span>
+                                }
+                            </td> *@
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.ShippingId" class="btn btn-sm btn-outline-primary">✏️ Sửa</a>
+                                <a asp-action="Delete" asp-controller="Shipping" asp-route-id="@item.ShippingId"
+                                   class="btn btn-sm btn-outline-danger" 
+                                   onclick="return confirm('Bạn có chắc muốn xóa phí ship này?');">🗑 Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    <script>
+        $(".btn-add-shipping").click(function (e) {
+            e.preventDefault(); // Ngăn form submit mặc định
+
+            var tinh = $("#tinh option:selected").text();
+            var quan = $("#quan option:selected").text();
+            var phuong = $("#phuong option:selected").text();
+            var price = $("#price-shipping").val();
+
+            if (tinh === '' || quan === '' || phuong === '' || price === '') {
+                Swal.fire("Không được bỏ trống!");
+            }
+            else {
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("StoreShipping", "Shipping")",
+                    data: {
+                        tinh: tinh,
+                        quan: quan,
+                        phuong: phuong,
+                        price: price
+                    },
+                    success: function (result) {
+                        if (result.success) {
+                            Swal.fire("Thêm phí vận chuyển thành công.");
+                        }
+                        else if (result.duplicate) {
+                            Swal.fire("Dữ liệu trùng lặp.");
+                        }
+                        else {
+                            Swal.fire("Có lỗi xảy ra.");
+                        }
+                    },
+                    error: function () {
+                        Swal.fire("Không thể kết nối server.");
+                    }
+                });
+            }
+        });
+    </script>
+
+    <script src="~/js/ApiShipping.js"></script>
+
+    <script>
+        $(function () {
+            $('#myTable').DataTable({
+                responsive: true,
+                paging: false,
+                info: false,
+                lengthChange: false,
+                searching: true,
+                language: {
+                    search: "🔍 Tìm kiếm:",
+                    zeroRecords: "Không tìm thấy dữ liệu phù hợp",
+                    infoEmpty: "",
+                    infoFiltered: ""
+                },
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'copyHtml5',
+                        text: '📋 Copy',
+                        className: 'btn btn-secondary btn-sm'
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: '📄 CSV',
+                        className: 'btn btn-secondary btn-sm'
+                    },
+                    {
+                        extend: 'excelHtml5',
+                        text: '📊 Excel',
+                        className: 'btn btn-secondary btn-sm'
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        text: '📝 PDF',
+                        className: 'btn btn-secondary btn-sm'
+                    },
+                    {
+                        extend: 'print',
+                        text: '🖨️ In',
+                        className: 'btn btn-secondary btn-sm'
+                    }
+                ]
+            });
+        });
+    </script>
+}

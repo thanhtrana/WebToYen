@@ -1,0 +1,354 @@
+﻿@model Cart
+@using WebToYen.Models
+@{
+    Layout = null;
+}
+
+<link rel="stylesheet" href="/bootstrap-5.3.6-dist/css/bootstrap.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" />
+
+<div class="container my-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary">CiCi Thượng Đình Yến</h2>
+        <p class="text-muted">Thanh toán đơn hàng</p>
+    </div>
+
+    <div class="text-center mb-4">
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <span>
+                Xin chào <strong>@User.Identity.Name</strong> |
+                <a asp-controller="Account" asp-action="Logout">Đăng xuất</a>
+            </span>
+        }
+        else
+        {
+            <span>
+                Bạn đã có tài khoản?
+                <a asp-controller="Account" asp-action="Login">Đăng nhập</a> /
+                <a asp-controller="Account" asp-action="Register">Đăng ký</a>
+            </span>
+        }
+    </div>
+
+    <!-- Bắt đầu form bao toàn bộ -->
+    <form asp-controller="Checkout" asp-action="Checkout" method="post">
+        <div class="row">
+            <!-- Thông tin giao hàng -->
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow-sm rounded-3">
+                    <div class="card-body p-4">
+                        <!-- Họ và tên -->
+                        <div class="mb-3">
+                            <label for="fullname" class="form-label">Họ và tên</label>
+                            <input type="text" class="form-control" id="fullname" name="FullName" placeholder="Nhập họ và tên" required />
+                        </div>
+
+                        <!-- Số điện thoại -->
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Số điện thoại</label>
+                            <input type="tel" class="form-control" id="phone" name="Phone" placeholder="Nhập số điện thoại" required />
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Địa chỉ Email</label>
+                            <input type="email"
+                                   class="form-control"
+                                   id="email"
+                                   name="Email"
+                                   placeholder="Nhập email"
+                                   required />
+                        </div>
+
+                        <!-- Tỉnh/Thành phố -->
+                        <div class="mb-3">
+                            <label for="tinh" class="form-label">Tỉnh/Thành phố</label>
+                            <select class="form-select" id="tinh" name="City" required>
+                                <option value="">-- Chọn Tỉnh/Thành phố --</option>
+                            </select>
+                        </div>
+
+                        <!-- Quận/Huyện -->
+                        <div class="mb-3">
+                            <label for="quan" class="form-label">Quận/Huyện</label>
+                            <select class="form-select" id="quan" name="District" required>
+                                <option value="">-- Chọn Quận/Huyện --</option>
+                            </select>
+                        </div>
+
+                        <!-- Phường/Xã -->
+                        <div class="mb-3">
+                            <label for="phuong" class="form-label">Phường/Xã</label>
+                            <select class="form-select" id="phuong" name="Ward" required>
+                                <option value="">-- Chọn Phường/Xã --</option>
+                            </select>
+                        </div>
+
+                        <!-- Địa chỉ -->
+                        <div class="mb-3">
+                            <label for="streetAddress" class="form-label">Địa chỉ (Số nhà, tên đường)</label>
+                            <input type="text" class="form-control" id="streetAddress" name="StreetAddress" required />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thông tin đơn hàng -->
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow-sm rounded-3">
+                    <div class="card-body p-4">
+                        <h4 class="mb-3">Thông tin đơn hàng</h4>
+
+                        @if (Model.CartItems.Count > 0)
+                        {
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Ảnh</th>
+                                        <th>Tên sản phẩm</th>
+                                        <th class="text-end">Thành tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.CartItems)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <img src="@Url.Content("~/media/products/" + item.ProductImage)"
+                                                     alt="@item.ProductName"
+                                                     class="img-thumbnail"
+                                                     style="width:60px; height:60px; object-fit:cover;" />
+                                            </td>
+                                            <td>
+                                                <div>@item.ProductName</div>
+                                                <small>x @item.Quantity</small>
+                                            </td>
+                                            <td class="text-end">@item.TotalPrice.ToString("N0") đ</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+
+                            <!-- Mã giảm giá -->
+                            <div class="mb-3 d-flex">
+                                <input type="text" id="discountCode" name="DiscountCode" class="form-control" placeholder="Nhập mã giảm giá nếu có" />
+                                <button type="button" id="btnApplyCoupon" class="btn btn-primary ms-2">Áp dụng</button>
+                            </div>
+                            <div id="discountInfo" class="text-success fw-bold mb-2"></div>
+
+
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Phí vận chuyển:</span>
+                                <span id="shipping-fee">@Model.ShippingCost.ToString("N0") đ</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between fw-bold mb-3">
+                                <span>Tổng thanh toán:</span>
+                                <span id="total-payment">@((Model.GrandlTotal + Model.ShippingCost).ToString("N0")) đ</span>
+                            </div>
+
+                            <hr />
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">THANH TOÁN</button>
+                                <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-secondary">⬅ Quay lại giỏ hàng</a>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted">Giỏ hàng của bạn đang trống.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    <!-- Kết thúc form -->
+</div>
+
+<!-- Scripts giữ nguyên -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+    <script>
+        let baseTotal = parseFloat('@Model.GrandlTotal');
+        let shippingFee = parseInt($("#shipping-fee").text().replace(/[^\d]/g, "")) || 0;
+        let discountAmount = 0;
+
+        function updateTotal() {
+            let total = baseTotal + shippingFee - discountAmount;
+            if (total < 0) total = 0;
+            $("#total-payment").text(total.toLocaleString() + " đ");
+        }
+    </script>
+
+
+
+
+    <script>
+        $("#btnApplyCoupon").click(function () {
+            var code = $("#discountCode").val().trim();
+            var tinh = $("#tinh").val();
+            var quan = $("#quan").val();
+            var phuong = $("#phuong").val();
+
+            // ❗ Ngăn người dùng nhập mã trước khi chọn địa chỉ
+            if (!tinh || !quan || !phuong) {
+                alert("Vui lòng chọn đầy đủ địa chỉ giao hàng trước khi áp dụng mã giảm giá!");
+                return;
+            }
+
+            if (!code) {
+                alert("Vui lòng nhập mã giảm giá!");
+                return;
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "/Cart/ApplyCoupon",
+                data: { code: code },
+                success: function (res) {
+                    if (res.success) {
+                        $("#discountInfo").html(
+                            `Đã áp dụng mã giảm giá: ${res.discountText} (-${res.discountAmount.toLocaleString()} đ)`
+                        );
+
+                        $("#total-payment").text(res.newTotal.toLocaleString() + " đ");
+                        $("#shipping-fee").text(res.shippingCost.toLocaleString() + " đ");
+                    } else {
+                        $("#discountInfo").text("");
+                        alert(res.message);
+                    }
+                }
+            });
+        });
+    </script>
+
+
+
+    <script>
+        // Link JSON toàn bộ Tỉnh/Quận/Phường VN
+        const apiUrl = "https://raw.githubusercontent.com/madnh/hanhchinhvn/master/dist/tinh_tp.json";
+        const quanUrl = "https://raw.githubusercontent.com/madnh/hanhchinhvn/master/dist/quan_huyen.json";
+        const phuongUrl = "https://raw.githubusercontent.com/madnh/hanhchinhvn/master/dist/xa_phuong.json";
+
+        let tinhSelect = document.getElementById("tinh");
+        let quanSelect = document.getElementById("quan");
+        let phuongSelect = document.getElementById("phuong");
+
+        let tinhData = {}, quanData = {}, phuongData = {};
+
+        // Load dữ liệu tỉnh/quận/phường
+        Promise.all([
+            fetch(apiUrl).then(res => res.json()),
+            fetch(quanUrl).then(res => res.json()),
+            fetch(phuongUrl).then(res => res.json())
+        ]).then(([tinh, quan, phuong]) => {
+            tinhData = tinh;
+            quanData = quan;
+            phuongData = phuong;
+
+            for (const [code, item] of Object.entries(tinhData)) {
+                tinhSelect.innerHTML += `<option data-code="${code}" value="${item.name}">${item.name}</option>`;
+            }
+        });
+
+        // Khi chọn Tỉnh
+        tinhSelect.addEventListener("change", function () {
+            quanSelect.innerHTML = `<option value="">-- Chọn Quận/Huyện --</option>`;
+            phuongSelect.innerHTML = `<option value="">-- Chọn Phường/Xã --</option>`;
+
+            const selectedOption = this.options[this.selectedIndex];
+            const selectedCode = selectedOption.getAttribute("data-code");
+
+            for (const [code, item] of Object.entries(quanData)) {
+                if (item.parent_code === selectedCode) {
+                    quanSelect.innerHTML += `<option data-code="${code}" value="${item.name}">${item.name}</option>`;
+                }
+            }
+        });
+
+        // Khi chọn Quận
+        quanSelect.addEventListener("change", function () {
+            phuongSelect.innerHTML = `<option value="">-- Chọn Phường/Xã --</option>`;
+
+            const selectedOption = this.options[this.selectedIndex];
+            const selectedCode = selectedOption.getAttribute("data-code");
+
+            for (const [code, item] of Object.entries(phuongData)) {
+                if (item.parent_code === selectedCode) {
+                    phuongSelect.innerHTML += `<option value="${item.name}">${item.name}</option>`;
+                }
+            }
+        });
+    </script>
+
+
+
+    <script>
+        // Khi thay đổi địa chỉ (tỉnh/quận/phường)
+        $("#tinh, #quan, #phuong").on("change", function () {
+            var tinh = $("#tinh").val();
+            var quan = $("#quan").val();
+            var phuong = $("#phuong").val();
+
+            if (tinh && quan && phuong) {
+                $.ajax({
+                    type: "POST",
+                    url: "/Cart/GetShipping",
+                    data: { tinh: tinh, quan: quan, phuong: phuong },
+                    success: function (res) {
+                        if (res && typeof res.shippingPrice !== "undefined") {
+                            // ✅ Cập nhật phí vận chuyển
+                            $("#shipping-fee").text(res.shippingPrice.toLocaleString() + " đ");
+
+                            // ✅ Lấy tổng tiền hiện tại (trước khi giảm giá)
+                            let baseTotal = parseFloat('@Model.GrandlTotal');
+
+                            // ✅ Nếu có giảm giá đã áp dụng trước đó
+                            let discountAmount = 0;
+                            const discountMatch = $("#discountInfo").text().match(/-(\d[\d.,]*) đ/);
+                            if (discountMatch && discountMatch[1]) {
+                                discountAmount = parseInt(discountMatch[1].replace(/[^\d]/g, ""));
+                            }
+
+                            // ✅ Tính lại tổng thanh toán
+                            let total = baseTotal + res.shippingPrice - discountAmount;
+                            if (total < 0) total = 0;
+
+                            $("#total-payment").text(total.toLocaleString() + " đ");
+                        }
+                    },
+                    error: function () {
+                        alert("Không thể tính phí vận chuyển. Vui lòng thử lại.");
+                    }
+                });
+            }
+        });
+    </script>
+
+
+    <script>
+        // Nút click (nếu bạn có nút nào dùng class .btn-add-shipping)
+        $(".btn-add-shipping").click(function () {
+            var tinh = $("#tinh option:selected").val();
+            var quan = $("#quan option:selected").val();
+            var phuong = $("#phuong option:selected").val();
+
+            if (tinh === '' || quan === '' || phuong === '') {
+                Swal.fire("Không được để trống.");
+            } else {
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("GetShipping", "Cart")",
+                    data: { tinh: tinh, quan: quan, phuong: phuong },
+                    success: function (result) {
+                        if (result) {
+                            // location.reload(); // Bỏ nếu không cần reload
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+
