@@ -1,0 +1,19 @@
+﻿@model IEnumerable<WebToYen.Models.FooterLink>
+
+@foreach (var group in Model.GroupBy(l => l.Group))
+{
+    <div class="footer-group">
+        <h3 class="footer-title">
+            <span> @group.Key </span>
+        </h3>
+        <div class="footer-top-content">
+            <ul class="footer-top-menu">
+                @foreach (var link in group)
+                {
+                    <li class="item"><a href="@link.Url">@link.Title</a></li>
+                }
+            </ul>
+        </div>
+    </div>
+}
+

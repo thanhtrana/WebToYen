@@ -1,0 +1,104 @@
+﻿@model List<WebToYen.Models.Article>
+@{
+    ViewData["Title"] = "Tin tức";
+    var currentPage = ViewBag.CurrentPage ?? 1;
+    var totalPages = ViewBag.TotalPages ?? 1;
+    var search = ViewBag.Search ?? "";
+}
+
+<section id="breadcrumb">
+    <div class="breadcrumb-cover">
+        <div class="container">
+            <ol class="bread-cover">
+                <li class="bread-home"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                <li class="bread-name"><span>Tin tức</span></li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section id="content" class="main-content">
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-12 col-md-12">
+                <div class="bg-white">
+                    <div class="heading-page">
+                        <div class="header-page text-center">
+                            <h2>Tin tức</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Search -->
+
+        <section class="space"></section>
+        <div class="mb-4 text-center">
+            <form class="d-flex justify-content-center" method="get">
+                <input name="search" class="form-control me-2" type="search"
+                       placeholder="Nhập từ khóa..."
+                       value="@search" style="max-width:500px;">
+                <button class="btn btn-primary" type="submit">
+                    <i class="bi bi-search"></i> Tìm kiếm
+                </button>
+            </form>
+        </div>
+
+
+        <!-- Danh sách bài viết -->
+        <div class="row">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var article in Model)
+                {
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <img class="card-img-top article-img" style="height: 320px"
+                                 src="@(article.Blocks.FirstOrDefault()?.ImageUrl ?? "/image/product-news.webp")"
+                                 alt="@article.Title">
+                            <div class="card-body">
+                                <h5 class="card-title">@article.Title</h5>
+                                <p class="card-text text-muted">@article.Intro</p>
+                                <p class="text-secondary small">
+                                    <i class="bi bi-calendar4"></i> @article.PublishedAt.ToString("dd/MM/yyyy") &nbsp;
+                                    <i class="bi bi-person"></i> @article.Author
+                                </p>
+                                <a asp-action="Detail" asp-route-id="@article.Id" class="btn btn-sm btn-outline-primary">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+
+                }
+            }
+            else
+            {
+                <p class="text-center">Không có bài viết nào để hiển thị.</p>
+            }
+        </div>
+
+        <!-- Pagination -->
+        @if (totalPages > 1)
+        {
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    @if (currentPage > 1)
+                    {
+                        <li class="page-item"><a class="page-link" href="?page=1&search=@search">Trang đầu</a></li>
+                        <li class="page-item"><a class="page-link" href="?page=@(currentPage - 1)&search=@search">Trang trước</a></li>
+                    }
+                    @for (int i = 1; i <= totalPages; i++)
+                    {
+                        <li class="page-item @(i == currentPage ? "active" : "")">
+                            <a class="page-link" href="?page=@i&search=@search">@i</a>
+                        </li>
+                    }
+                    @if (currentPage < totalPages)
+                    {
+                        <li class="page-item"><a class="page-link" href="?page=@(currentPage + 1)&search=@search">Trang sau</a></li>
+                        <li class="page-item"><a class="page-link" href="?page=@totalPages&search=@search">Trang cuối</a></li>
+                    }
+                </ul>
+            </nav>
+        }
+    </div>
+</section>

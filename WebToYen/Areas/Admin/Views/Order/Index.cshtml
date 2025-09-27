@@ -8,123 +8,135 @@
 <section class="space"></section>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h3 class="mb-0">Danh sách đơn hàng</h3>
+    <h3>Danh sách đơn hàng</h3>
 </div>
 
+<section class="space"></section>
+@if (TempData["warning"] != null)
+{
+    <div class="alert alert-warning">@TempData["warning"]</div>
+}
 
-<table class="table table-bordered table-hover align-middle text-center" id="myTable">
-    <thead class="table-dark">
-        <tr>
-            <th>Id</th>
-            <th>Mã đơn</th>
-            <th>Ngày đặt</th>
-            <th>Khách hàng</th>
-            <th>Địa chỉ</th>   <!-- ✅ Thêm cột Địa chỉ -->
-            <th>Mã giảm giá</th>
-            <th>Phí vận chuyển</th>
-            <th>Phương thức</th>
-            <th>Trạng thái</th>
-            <th>Mã MoMo</th>
-            <th>Mã VNPay</th> <!-- ✅ thêm cột -->
-            <th>Hành động</th>
+<!-- Thanh search -->
+<form method="get" asp-action="Search" asp-controller="Order" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control"
+               placeholder="Tìm kiếm theo Mã đơn hàng, Tên khách, Email hoặc SĐT..."
+               value="@ViewBag.Keyword" />
+        <button class="btn btn-primary">Tìm</button>
+    </div>
+    <small class="text-muted">
+        Nhập Mã đơn hàng, Họ tên khách, Email hoặc Số điện thoại để tìm kiếm.
+    </small>
+</form>
 
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
+
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle text-center" id="myTable">
+        <thead class="table-dark">
             <tr>
-                <td>@item.OrderId</td>
-                <td>@item.OrderCode</td>
-                <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
-                <td class="text-start">
-                    <div><strong>@item.FullName</strong></div>
-                    <div>@item.UserEmail</div>
-                    <div>@item.Phone</div>
-                </td>
-                <td class="text-start">
-                    <!-- ✅ Địa chỉ riêng -->
-                    <div><strong>Địa chỉ:</strong> @item.StreetAddress</div>
-                    <div><strong>Phường/Xã:</strong> @item.Ward</div>
-                    <div><strong>Quận/Huyện:</strong> @item.District</div>
-                    <div><strong>Thành phố:</strong> @item.City</div>
-
-                </td>
-                <td>@item.CouponCode</td>
-                <td>@item.ShippingFee.ToString("N0") đ</td>
-                <td>
-                    @if (string.IsNullOrEmpty(item.PaymentMethod))
-                    {
-                        <span class="text-muted">Chưa chọn</span>
-                    }
-                    else
-                    {
-                        @item.PaymentMethod
-                    }
-                </td>
-                <td>
-                    @switch (item.Status)
-                    {
-                        case OrderStatus.Pending:
-                            <span class="badge bg-warning text-dark">Chờ xử lý</span>
-                            ; break;
-                        case OrderStatus.Confirmed:
-                            <span class="badge bg-info text-dark">Đã xác nhận</span>
-                            ; break;
-                        case OrderStatus.Shipping:
-                            <span class="badge bg-primary">Đang giao</span>
-                            ; break;
-                        case OrderStatus.Completed:
-                            <span class="badge bg-success">Hoàn tất</span>
-                            ; break;
-                        case OrderStatus.Cancelled:
-                            <span class="badge bg-danger">Đã hủy</span>
-                            ; break;
-                        case OrderStatus.Paid:
-                            <span class="badge bg-success">Đã thanh toán</span>
-                            ; break;
-
-                    }
-                </td>
-                <td>
-                    @if (item.MomoInfos != null && item.MomoInfos.Any())
-                    {
-                        var momo = item.MomoInfos.First();
-                        <div><strong>@momo.MomoOrderId</strong></div>
-                        <div class="text-muted small">(@momo.TransId)</div>
-                    }
-                    else
-                    {
-                        <span class="text-muted">-</span>
-                    }
-                </td>
-                
-                <td>
-                    @if (item.VnpayInfos != null && item.VnpayInfos.Any())
-                    {
-                        var vnpay = item.VnpayInfos.First();
-                        <div><strong>@vnpay.PaymentId</strong></div>   <!-- vnp_TxnRef -->
-                        <div class="text-muted small">(@vnpay.TransactionId)</div> <!-- Mã giao dịch -->
-                    }
-                    else
-                    {
-                        <span class="text-muted">-</span>
-                    }
-                </td>
-                <td>
-                    <a asp-action="ViewOrder" asp-controller="Order" asp-route-ordercode="@item.OrderCode"
-                       class="btn btn-sm btn-outline-primary rounded-pill px-3">Chi tiết</a>
-                </td>
-                <td>
-                    <a asp-action="Delete" asp-controller="Order" asp-route-id="@item.OrderId"
-                       class="btn btn-sm btn-outline-danger rounded-pill px-3"
-                       onclick="return confirm('Bạn có chắc chắn muốn xóa đơn hàng này?');">Xóa</a>
-                </td>
+                <th>Id</th>
+                <th>Mã đơn</th>
+                <th>Ngày đặt</th>
+                <th>Khách hàng</th>
+                <th>Địa chỉ</th>
+                <th>Thanh toán</th>
+                <th>Trạng thái</th>
+                <th>Xem</th>
+                <th>Xóa</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.OrderId</td>
+                    <td class="text-primary" style="max-width:120px; white-space:normal; word-break:break-word;">
+                        @item.OrderCode
+                    </td>
+
+                    <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <div><i class="bi bi-person"></i> <strong>@item.FullName</strong></div>
+                        <div><i class="bi bi-envelope"></i> @item.UserEmail</div>
+                        <div><i class="bi bi-telephone"></i> @item.Phone</div>
+                    </td>
+                    <td>
+                        <div>@item.StreetAddress</div>
+                        <div>@item.Ward, @item.District</div>
+                        <div>@item.City</div>
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.PaymentMethod))
+                        {
+                            <div>
+                                <span class="badge bg-info">
+                                    <i class="bi bi-credit-card"></i> @item.PaymentMethod
+                                </span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div><span class="text-muted">Chưa chọn</span></div>
+                        }
+
+                        @if (item.MomoInfos != null && item.MomoInfos.Any())
+                        {
+                            var momo = item.MomoInfos.First();
+                            <div><strong>MoMo:</strong> @momo.MomoOrderId</div>
+                            <div class="text-muted small">(@momo.TransId)</div>
+                        }
+
+                        @if (item.VnpayInfos != null && item.VnpayInfos.Any())
+                        {
+                            var vnpay = item.VnpayInfos.First();
+                            <div><strong>VNPay:</strong> @vnpay.PaymentId</div>
+                            <div class="text-muted small">(@vnpay.TransactionId)</div>
+                        }
+                    </td>
+                    <td>
+                        @switch (item.Status)
+                        {
+                            case OrderStatus.Pending:
+                                <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Chờ xử lý</span>
+                                break;
+                            case OrderStatus.Confirmed:
+                                <span class="badge bg-info text-dark"><i class="bi bi-check2-circle"></i> Đã xác nhận</span>
+                                break;
+                            case OrderStatus.Shipping:
+                                <span class="badge bg-primary"><i class="bi bi-truck"></i> Đang giao</span>
+                                break;
+                            case OrderStatus.Completed:
+                                <span class="badge bg-success"><i class="bi bi-bag-check"></i> Hoàn tất</span>
+                                break;
+                            case OrderStatus.Cancelled:
+                                <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Đã hủy</span>
+                                break;
+                            case OrderStatus.Paid:
+                                <span class="badge bg-success"><i class="bi bi-cash-stack"></i> Đã thanh toán</span>
+                                break;
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="ViewOrder" asp-controller="Order" asp-route-ordercode="@item.OrderCode"
+                           class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                            Xem
+                        </a>
+                    </td>
+                    <td>
+                        <a asp-action="Delete" asp-controller="Order" asp-route-id="@item.OrderId"
+                           class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                           onclick="return confirm('Bạn có chắc chắn muốn xóa đơn hàng này?');">
+                            Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
 
 <partial name="_Paging" model="pager" />
 
@@ -136,7 +148,7 @@
                 paging: false,
                 info: false,
                 lengthChange: false,
-                searching: true,
+                searching: false,
                 language: {
                     search: "🔍 Tìm kiếm:",
                     zeroRecords: "Không tìm thấy dữ liệu phù hợp",
@@ -145,37 +157,13 @@
                 },
                 dom: 'Bfrtip',
                 buttons: [
-                    {
-                        extend: 'copyHtml5',
-                        text: '📋 Copy',
-                        className: 'btn btn-secondary btn-sm'
-                    },
-                    {
-                        extend: 'csvHtml5',
-                        text: '📄 CSV',
-                        className: 'btn btn-secondary btn-sm'
-                    },
-                    {
-                        extend: 'excelHtml5',
-                        text: '📊 Excel',
-                        className: 'btn btn-secondary btn-sm'
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        text: '📝 PDF',
-                        className: 'btn btn-secondary btn-sm'
-                    },
-                    {
-                        extend: 'print',
-                        text: '🖨️ In',
-                        className: 'btn btn-secondary btn-sm'
-                    }
+                    { extend: 'copyHtml5', text: '📋 Copy', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'csvHtml5', text: '📄 CSV', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'excelHtml5', text: '📊 Excel', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'pdfHtml5', text: '📝 PDF', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'print', text: '🖨️ In', className: 'btn btn-secondary btn-sm' }
                 ]
             });
         });
     </script>
 }
-
-
-
-

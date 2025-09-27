@@ -20,36 +20,55 @@ namespace WebToYen.Areas.Admin.Controllers
             _environment = environment;
         }
 
+
+        // Trang chính Index, có phân trang và search form
         public async Task<IActionResult> Index(int page = 1)
         {
             const int pageSize = 10;
+            if (page < 1) page = 1;
 
-            if (page < 1)
-            {
-                page = 1;
-            }
-
-            // Đếm tổng số dòng trong bảng Category
             int totalItems = await _dataContext.Categories.CountAsync();
-
-            // Tính số dòng cần bỏ qua
             int recSkip = (page - 1) * pageSize;
 
-            // Lấy dữ liệu phân trang từ database
             var data = await _dataContext.Categories
+                .Include(c => c.ParentCategory)
                 .OrderByDescending(c => c.CategoryId)
                 .Skip(recSkip)
                 .Take(pageSize)
                 .ToListAsync();
 
-            // Tạo đối tượng phân trang
-            var pager = new Paginate(totalItems, page, pageSize);
-
-            // Truyền phân trang qua ViewBag (hoặc ViewModel nếu bạn muốn rõ ràng hơn)
-            ViewBag.Pager = pager;
-
+            ViewBag.Pager = new Paginate(totalItems, page, pageSize);
             return View(data);
         }
+
+        // Trang tìm kiếm riêng
+        public async Task<IActionResult> Search(string keyword)
+        {
+            if (string.IsNullOrWhiteSpace(keyword))
+            {
+                TempData["warning"] = "Vui lòng nhập từ khóa để tìm kiếm (Tên, Slug hoặc Danh mục cha).";
+                return RedirectToAction("Index");
+            }
+            if (string.IsNullOrWhiteSpace(keyword))
+                return RedirectToAction("Index");
+
+            keyword = keyword.Trim();
+
+            var results = await _dataContext.Categories
+                .Include(c => c.ParentCategory)
+                .Where(c =>
+                    c.Name.Contains(keyword) ||
+                    c.Slug.Contains(keyword) ||
+                    (c.ParentCategory != null && c.ParentCategory.Name.Contains(keyword))
+                )
+                .OrderByDescending(c => c.CategoryId)
+                .ToListAsync();
+
+            ViewBag.Keyword = keyword;
+            return View(results); // Search.cshtml
+        }
+
+
 
         public IActionResult Create()
         {

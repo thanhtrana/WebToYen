@@ -1,4 +1,7 @@
-﻿<!-- start breadcrumb section -->
+﻿@model WebToYen.Models.Contact
+
+
+<!-- start breadcrumb section -->
 <section id="breadcrumb">
     <div class="breadcrumb-cover">
         <div class="container">
@@ -89,87 +92,54 @@
                                                             referrerpolicy="no-referrer-when-downgrade"></iframe>
                                                 </div>
 
-                                                <!-- Info -->
-                                                <div class="col-12 col-md-6 order-2 order-md-2">
-                                                    <div class="box-info-contact">
-                                                        <p>
-                                                            Cảm ơn quý khách đã lựa chọn dịch vụ của CiCi Thượng Đỉnh Yến, hy vọng quý khách hài lòng...
-                                                        </p>
-
-                                                        <ul class="list-info">
-                                                            <li class="title-store">
-                                                                <p><strong>Cửa Hàng Hà Nội</strong></p>
-                                                            </li>
-                                                            <li>
-                                                                <p class="icon"><i class="bi bi-geo-alt-fill"></i></p>
-                                                                <p><strong>Số 110 Phố Huế, Phường Ngô Thì Nhậm, Quận Hai Bà Trưng, Hà Nội</strong></p>
-                                                            </li>
-                                                            <li>
-                                                                <p class="icon"><i class="bi bi-envelope-fill"></i></p>
-                                                                <p><strong>thuongdinhyen@gmail.com</strong></p>
-                                                            </li>
-                                                            <li>
-                                                                <p class="icon"><i class="bi bi-telephone-fill"></i></p>
-                                                                <p><strong>039.908.6568</strong></p>
-                                                            </li>
-                                                            <li>
-                                                                <p class="icon"><i class="bi bi-clock-fill"></i></p>
-                                                                <p><strong>Thứ 2 đến Thứ 6 từ 8h đến 21h; Thứ 7 và Chủ nhật từ 8h00 đến 21h00</strong></p>
-                                                            </li>
-                                                            <li class="title-store">
-                                                                <p><strong>Cửa Hàng Hồ Chí Minh</strong></p>
-                                                            </li>
-                                                            <li>
-                                                                <p class="icon"><i class="bi bi-geo-alt-fill"></i></p>
-                                                                <p><strong>512 Đường 3/2, Phường 14, Quận 10 Hồ Chí Minh</strong></p>
-                                                            </li>
-                                                            <li>
-                                                                <p class="icon"><i class="bi bi-envelope-fill"></i></p>
-                                                                <p><strong>thuongdinhyen@gmail.com</strong></p>
-                                                            </li>
-                                                            <li>
-                                                                <p class="icon"><i class="bi bi-telephone-fill"></i></p>
-                                                                <p><strong>039.908.6568</strong></p>
-                                                            </li>
-                                                            <li>
-                                                                <p class="icon"><i class="bi bi-clock-fill"></i></p>
-                                                                <p><strong>Thứ 2 đến Thứ 6 từ 8h đến 21h; Thứ 7 và Chủ nhật từ 8h00 đến 21h00</strong></p>
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
+                                                <!-- Hiển thị thông tin cửa hàng -->
+                                                @await Html.PartialAsync("_ContactInfo", ViewBag.Company as WebToYen.Models.CompanyInfo)
 
 
                                                 <div class="col-12 col-md-12 order-2 order-md-2">
                                                     <h2 class="contact-title-form">Gửi thắc mắc cho chúng tôi</h2>
 
-                                                    <form class="row g-3">
+                                                    @if (TempData["success"] != null)
+                                                    {
+                                                        <div class="alert alert-success">@TempData["success"]</div>
+                                                    }
+                                                    @if (TempData["error"] != null)
+                                                    {
+                                                        <div class="alert alert-danger">@TempData["error"]</div>
+                                                    }
+
+
+                                                    <form class="row g-3" asp-action="Contact" asp-controller="Home" method="post">
                                                         <div class="col-12">
-                                                            <label for="inputName" class="form-label">Họ và tên</label>
-                                                            <input type="text" class="form-control" id="inputName" name="fullName" placeholder="Họ và tên" />
+                                                            <label asp-for="Name" class="form-label"></label>
+                                                            <input asp-for="Name" class="form-control" placeholder="Họ và tên" />
+                                                            <span asp-validation-for="Name" class="text-danger"></span>
                                                         </div>
 
                                                         <div class="col-md-6">
-                                                            <label for="inputEmail4" class="form-label">Email</label>
-                                                            <input type="email" class="form-control" id="inputEmail4" name="email" placeholder="Nhập email của bạn" />
+                                                            <label asp-for="Email" class="form-label"></label>
+                                                            <input asp-for="Email" class="form-control" placeholder="Nhập email của bạn" />
+                                                            <span asp-validation-for="Email" class="text-danger"></span>
                                                         </div>
 
                                                         <div class="col-md-6">
-                                                            <label for="inputPhone" class="form-label">Số điện thoại của bạn</label>
-                                                            <input type="text" class="form-control" id="inputPhone" name="phone" placeholder="Số điện thoại của bạn" />
+                                                            <label asp-for="Phone" class="form-label"></label>
+                                                            <input asp-for="Phone" class="form-control" placeholder="Số điện thoại của bạn" />
+                                                            <span asp-validation-for="Phone" class="text-danger"></span>
                                                         </div>
 
                                                         <div class="col-12">
-                                                            <div class="form-floating">
-                                                                <textarea class="form-control" placeholder="Nội dung thắc mắc" id="floatingTextarea2" name="message" style="height: 100px"></textarea>
-                                                                <label for="floatingTextarea2">Nội dung</label>
-                                                            </div>
+                                                            <label asp-for="Description" class="form-label"></label>
+                                                            <textarea asp-for="Description" class="form-control" placeholder="Nội dung thắc mắc" style="height: 100px"></textarea>
+                                                            <span asp-validation-for="Description" class="text-danger"></span>
                                                         </div>
 
                                                         <div class="col-auto">
                                                             <button type="submit" class="btn btn-primary mb-3">Gửi cho chúng tôi</button>
                                                         </div>
                                                     </form>
+
+
                                                 </div>
 
                                             </div>

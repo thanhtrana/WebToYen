@@ -1,0 +1,155 @@
+﻿@model List<WebToYen.Models.Product>
+@{
+    ViewData["Title"] = "Kết quả tìm kiếm";
+}
+<!-- start breadcrumb section -->
+<section id="breadcrumb">
+    <div class="breadcrumb-cover">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <ol class="bread-cover">
+                        <li class="bread-home" itemtype="./index.html">
+                            <a asp-action="Index" asp-controller="home">
+                                <span> Trang chủ </span>
+                            </a>
+                        </li>
+                        <li class="bread-name">
+                            <span class="product-name"> Tìm Kiếm </span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="content" class="main-content">
+    <div class="container">
+        <div id="collection-body py-3">
+            <div class="row">
+                <div class="col-md-12 col-12">
+                    <div class="row clt-flex-reverse">
+                        <div class="col-12 col-md-12 clt-mb">
+                            <div class="bg-white">
+                                <div class="wrap-cnt-title">
+                                    <div class="heading-clt">
+                                        <div class="row">
+                                            <div class="col-12 head-clt-title">
+                                                <h1 class="title text-center">Tìm Kiếm </h1>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="bg-white p-4 rounded shadow-sm">
+                            <div class="text-center mb-3">
+                                
+                                <p class="text-muted">Nhập sản phẩm bạn muốn tìm vào ô bên dưới</p>
+                            </div>
+
+                            <form asp-controller="Search" asp-action="Index" method="get" class="d-flex justify-content-center">
+                                <input type="text" name="query"
+                                       class="form-control me-2 w-50"
+                                       placeholder="Ví dụ: Yến sào tinh chế, tổ yến khô..."
+                                       value="@ViewBag.Query" />
+                                <button class="btn btn-primary" type="submit">🔍 Tìm</button>
+                            </form>
+                        </div>
+
+
+
+
+                        <div class="col-12 col-md-12">
+                            <div class="bg-white">
+                                <div class="content-product">
+                                    <div class="content-product-list">
+                                        <div class="row d-flex ct-product-list">
+
+                                            @if (!Model.Any())
+                                            {
+                                                <div class="alert alert-warning text-center mb-3">
+                                                    @ViewBag.Message
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                @foreach (var item in Model)
+                                                {
+                                                    <div class="col-6 col-md-4 col-lg-3">
+                                                        <div class="container-home-pdt-other">
+                                                            <div class="cn-top-pdt-card">
+                                                                <a class="cn-top-pdt-card-img"
+                                                                   asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId">
+                                                                    <img src="@Url.Content("~/media/products/" + item.ProductImages.FirstOrDefault(p => p.IsPrimary)?.ImageUrl)" alt="@item.Name" />
+                                                                    <div class="img-overlay"></div>
+                                                                </a>
+                                                            </div>
+                                                            <div class="cn-top-pdt-text">
+                                                                <h3 class="cn-top-pdt-h">
+                                                                    <a asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId" class="cn-top-pdt-name">
+                                                                        @item.Name
+                                                                    </a>
+                                                                </h3>
+                                                                <div class="cn-top-pdt-star">
+                                                                    <a class="pdt-star">
+                                                                        <i class="bi bi-star"></i>
+                                                                        <i class="bi bi-star"></i>
+                                                                        <i class="bi bi-star"></i>
+                                                                        <i class="bi bi-star"></i>
+                                                                        <i class="bi bi-star"></i>
+                                                                    </a>
+                                                                </div>
+                                                                <div class="cn-top-pdt-price">
+                                                                    <p class="pdt-price">
+                                                                        <span class="span-price"> @item.Price.ToString("N0") đ </span>
+                                                                    </p>
+                                                                </div>
+                                                                <div class="cn-top-pdt-buy">
+                                                                    @if (item.Stock > 0)
+                                                                    {
+                                                                        <a asp-action="Add" asp-controller="Cart" asp-route-id="@item.ProductId">
+                                                                            <button class="cn-btn-buy btn btn mb-2 mb-md-0 add-to-card" data-product-id="@item.ProductId">
+                                                                                <span> Thêm vào giỏ </span>
+                                                                                <div class="icon cn-btn-icon d-flex align-items-center justify-content-center">
+                                                                                    <i class="bi bi-cart3"></i>
+                                                                                </div>
+                                                                            </button>
+                                                                        </a>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <button class="cn-btn-buy-none btn btn mb-2 mb-md-0" disabled>
+                                                                            <span> Hết hàng </span>
+                                                                        </button>
+                                                                    }
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="space"></section>
+<!-- end content section -->
+
+<section class="space"></section>

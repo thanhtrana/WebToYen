@@ -1,7 +1,6 @@
-﻿@model IEnumerable<Banner>
+﻿@model IEnumerable<WebToYen.Models.Banner>
 @{
     ViewData["title"] = "Dashboard";
-    // var pager = ViewBag.Pager as WebToYen.Models.Paginate;
 }
 
 <section class="space"></section>
@@ -10,6 +9,15 @@
     <h3>Dashboard</h3>
     <a asp-action="Create" asp-controller="Banner" class="btn btn-success btn-sm rounded-pill px-4">+ Thêm</a>
 </div>
+
+<!-- Thanh search -->
+<form method="get" asp-action="Index" asp-controller="Banner" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control" placeholder="Nhập tên banner" value="@ViewBag.Keyword" />
+        <button class="btn btn-primary">Tìm</button>
+    </div>
+    <small class="text-muted">Nhập tên banner để tìm kiếm</small>
+</form>
 
 <table class="table table-bordered table-hover align-middle text-center" id="myTable">
     <thead class="table-dark">
@@ -28,16 +36,15 @@
             <tr>
                 <td>@item.BannerId</td>
                 <td>@item.BannerName</td>
-                <td>@if(item.Status == 1)
+                <td>
+                    @if (item.Status == 1)
                     {
                         <span class="text-muted fst-italic">Hiển thị</span>
                     }
                     else
                     {
                         <span class="text-muted fst-italic">Ẩn</span>
-
                     }
-
                 </td>
                 <td>
                     @if (!string.IsNullOrEmpty(item.Image))
@@ -53,12 +60,9 @@
                     <a asp-action="Edit" asp-controller="Banner" asp-route-id="@item.BannerId" class="btn btn-sm btn-outline-primary rounded-pill px-3">Sửa</a>
                 </td>
                 <td>
-                    <a asp-action="Delete" asp-controller="Banner" asp-route-id="@item.BannerId" class="btn btn-sm btn-outline-danger rounded-pill px-3">Xóa</a>
+                    <a asp-action="Delete" asp-controller="Banner" asp-route-id="@item.BannerId" class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="return confirm('Bạn có chắc muốn xóa banner này không?');">Xóa</a>
                 </td>
             </tr>
         }
     </tbody>
 </table>
-
-
-

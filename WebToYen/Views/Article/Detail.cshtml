@@ -1,0 +1,128 @@
+﻿@model WebToYen.Models.Article
+
+@{
+    ViewData["Title"] = Model?.Title ?? "Tin tức";
+    string defaultImage = "/image/product-news.webp";
+}
+
+<section id="breadcrumb">
+    <div class="breadcrumb-cover">
+        <div class="container">
+            <ol class="bread-cover">
+                <li class="bread-home"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                <li class="bread-name"><a asp-action="Index" asp-controller="Article">Tin tức</a></li>
+                <li class="bread-current bread-name"><span>@Model?.Title</span></li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section id="content" class="main-content">
+    <div class="container py-4">
+        <div class="bg-white p-4">
+            <div class="header-page text-center mb-4">
+                <h1 class="mb-2">@Model?.Title</h1>
+                <p class="text-muted small mb-0">
+                    <i class="bi bi-calendar4"></i> @Model.PublishedAt.ToString("dd.MM.yyyy")
+                    &nbsp;|&nbsp;
+                    <i class="bi bi-person"></i> @Model.Author
+                    &nbsp;|&nbsp;
+                    <i class="bi bi-tag"></i>
+                    <a asp-action="Index" asp-route-search="@Model.Category">@Model.Category</a>
+                </p>
+            </div>
+
+            <div class="article-detail">
+                <!-- Hiển thị Intro ngay đầu -->
+                @if (!string.IsNullOrWhiteSpace(Model.Intro))
+                {
+                    <p class="lead text-dark mb-4" style="font-size:14px; font-weight:400;">
+                        @Model.Intro
+                    </p>
+                }
+
+                @if (Model.Blocks != null && Model.Blocks.Any())
+                {
+                    foreach (var block in Model.Blocks.OrderBy(b => b.Id))
+                    {
+                        if (!string.IsNullOrEmpty(block.ImageUrl))
+                        {
+                            <div class="new-img d-flex flex-column align-items-center my-3">
+                                <img src="@(block.ImageUrl)" alt="@(block.Caption ?? Model.Title)" class="news-img img-fluid" />
+                                @if (!string.IsNullOrWhiteSpace(block.Caption))
+                                {
+                                    <p class="mt-2 text-muted fst-italic">@block.Caption</p>
+                                }
+                            </div>
+                        }
+
+                        if (!string.IsNullOrWhiteSpace(block.Paragraph))
+                        {
+                            <!-- Nếu bạn lưu HTML trong Paragraph và muốn render HTML, dùng Html.Raw -->
+                            @Html.Raw(block.Paragraph)
+                        }
+                    }
+                }
+                else
+                {
+                    <!-- Nếu không có blocks, dùng Intro làm nội dung -->
+                    <p>@(Model.Intro ?? "Nội dung đang được cập nhật.")</p>
+                }
+
+                <div class="article-author mt-4">
+                    <p class="text-muted">
+                        Người viết: <strong>@Model.Author</strong>
+                        &nbsp;|&nbsp;
+                        <span>@Model.PublishedAt.ToString("dd.MM.yyyy")</span>
+                        &nbsp;|&nbsp;
+                        <span>@Model.Category</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 🔹 Điều hướng bài viết trước / sau -->
+            <div class="mt-5 d-flex justify-content-between">
+                @if (ViewBag.PrevArticle != null)
+                {
+                    <a asp-action="Detail" asp-route-id="@ViewBag.PrevArticle.Id"
+                       class="btn btn-outline-secondary">
+                        ← @ViewBag.PrevArticle.Title
+                    </a>
+                }
+                else
+                {
+                    <span></span>
+                }
+
+                @if (ViewBag.NextArticle != null)
+                {
+                    <a asp-action="Detail" asp-route-id="@ViewBag.NextArticle.Id"
+                       class="btn btn-outline-secondary">
+                        @ViewBag.NextArticle.Title →
+                    </a>
+                }
+            </div>
+
+            <div class="mt-4">
+                <a asp-action="Index" asp-controller="Article" class="btn btn-outline-secondary">← Quay lại danh sách</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Ảnh trong detail, giữ tỷ lệ đẹp, không quá cao */
+    .news-img {
+        max-height: 520px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 4px;
+    }
+
+    /* Tối ưu paragraph spacing */
+    .article-detail p {
+        line-height: 1.8;
+        margin-bottom: 1rem;
+    }
+</style>

@@ -1,0 +1,53 @@
+﻿@model WebToYen.Models.CompanyInfo
+
+<h2>Thông tin công ty</h2>
+
+@if (Model == null)
+{
+    <a href="/Admin/CompanyInfo/Create" class="btn btn-primary">Thêm thông tin công ty</a>
+}
+else
+{
+    <table class="table table-bordered mt-3">
+        <tr>
+            <th>Tên công ty</th>
+            <td>@Model.CompanyName</td>
+        </tr>
+        <tr>
+            <th>Địa chỉ</th>
+            <td>@Model.Address</td>
+        </tr>
+        <tr>
+            <th>Mã số thuế</th>
+            <td>@Model.TaxCode</td>
+        </tr>
+        <tr>
+            <th>Điện thoại</th>
+            <td>@Model.Phone</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>@Model.Email</td>
+        </tr>
+        <tr>
+            <th>Logo</th>
+            <td>
+                @if (!string.IsNullOrEmpty(Model.Logo))
+                {
+                    <img src="@Model.Logo" width="120" />
+                }
+            </td>
+        </tr>
+        <tr>
+            <th>Logo BCT</th>
+            <td>
+                @if (!string.IsNullOrEmpty(Model.LogoBCT))
+                {
+                    <img src="@Model.LogoBCT" width="120" />
+                }
+            </td>
+        </tr>
+    </table>
+
+    <a href="/Admin/CompanyInfo/Edit/@Model.Id" class="btn btn-warning">Sửa</a>
+}

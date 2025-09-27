@@ -3,8 +3,7 @@
 
 @{
     ViewData["Title"] = "Phân quyền";
-    // var pager = ViewBag.Pager as WebToYen.Models.Paginate;
-
+    var keyword = ViewBag.Keyword as string ?? "";
 }
 
 <section class="space"></section>
@@ -13,6 +12,15 @@
     <h3 class="mb-0">Danh sách phân quyền</h3>
     <a asp-action="Create" asp-controller="Role" class="btn btn-success">+ Thêm Phân Quyền</a>
 </div>
+
+<!-- Thanh search -->
+<form method="get" asp-action="Search" asp-controller="Role" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control" placeholder="Nhập tên phân quyền" value="@keyword" />
+        <button class="btn btn-primary">Tìm</button>
+    </div>
+    <small class="text-muted">Nhập tên phân quyền để tìm kiếm</small>
+</form>
 
 <table class="table table-bordered table-hover align-middle text-center" id="myTable">
     <thead class="table-dark">
@@ -36,6 +44,3 @@
         }
     </tbody>
 </table>
-@* <partial name="_Paging" model="pager" /> *@
-
-

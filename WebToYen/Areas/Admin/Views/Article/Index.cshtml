@@ -1,0 +1,93 @@
+﻿@model IEnumerable<WebToYen.Models.Article>
+
+@{
+    ViewData["Title"] = "Danh sách bài viết";
+    var keyword = ViewBag.Keyword as string ?? "";
+}
+
+<section class="space"></section>
+
+<h3>@ViewData["Title"]</h3>
+
+<!-- Thanh search -->
+<form method="get" asp-action="Search" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control"
+               placeholder="Tìm kiếm theo Tiêu đề, Mô tả, Tác giả hoặc Chuyên mục..."
+               value="@keyword" />
+        <button class="btn btn-primary">Tìm</button>
+    </div>
+    <small class="text-muted">Nhập từ khóa để tìm kiếm bài viết.</small>
+</form>
+
+<p>
+    <a class="btn btn-success" asp-action="Create">Tạo mới bài viết</a>
+</p>
+
+<table class="table table-bordered table-hover align-middle text-center" id="articleTable">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Tiêu đề</th>
+            <th>Mô tả ngắn</th>
+            <th>Tác giả</th>
+            <th>Ngày xuất bản</th>
+            <th>Chuyên mục</th>
+            <th>Số block</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Title</td>
+                    <td>@(string.IsNullOrEmpty(item.Intro) ? "Chưa có mô tả" : (item.Intro.Length > 50 ? item.Intro.Substring(0, 50) + "…" : item.Intro))</td>
+                    <td>@item.Author</td>
+                    <td>@item.PublishedAt.ToString("dd.MM.yyyy")</td>
+                    <td>@item.Category</td>
+                    <td>@(item.Blocks?.Count() ?? 0)</td>
+                    <td>
+                        <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@item.Id">Chi tiết</a>
+                        <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@item.Id">Sửa</a>
+                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id">Xóa</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="8" class="text-center">Không có bài viết nào để hiển thị.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#articleTable').DataTable({
+                responsive: true,
+                paging: true,
+                info: false,
+                lengthChange: false,
+                searching: false,
+                language: {
+                    zeroRecords: "Không tìm thấy bài viết phù hợp"
+                },
+                dom: 'Bfrtip',
+                buttons: [
+                    { extend: 'copyHtml5', text: '📋 Copy', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'csvHtml5', text: '📄 CSV', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'excelHtml5', text: '📊 Excel', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'pdfHtml5', text: '📝 PDF', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'print', text: '🖨️ In', className: 'btn btn-secondary btn-sm' }
+                ]
+            });
+        });
+    </script>
+}

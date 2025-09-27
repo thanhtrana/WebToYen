@@ -35,5 +35,9 @@ namespace WebToYen.Models
         [Display(Name = "Loại liên hệ")]
         public string ContactType { get; set; }
 
+        [Display(Name = "Đã xử lý")]
+        public bool IsHandled { get; set; } = false;
+
+
     }
 }

@@ -267,15 +267,19 @@ namespace WebToYen.Controllers
 
             var products = _dataContext.Products
                 .Include(p => p.ProductImages)
-                .Where(p => (p.Name.Contains(searchTerm) || p.Description.Contains(searchTerm)) && p.Stock > 0);
+                .Where(p =>
+                    EF.Functions.Collate(p.Name, "SQL_Latin1_General_CP1_CI_AI").Contains(searchTerm) ||
+                    EF.Functions.Collate(p.Description, "SQL_Latin1_General_CP1_CI_AI").Contains(searchTerm)
+                )
+                .Where(p => p.Stock > 0);
 
             ViewBag.Keyword = searchTerm;
 
             var pagedList = products.ToPagedList(pageNumber, pageSize);
 
-
             return View(pagedList);
         }
+
 
 
 

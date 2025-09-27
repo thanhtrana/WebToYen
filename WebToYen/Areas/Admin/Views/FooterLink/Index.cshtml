@@ -1,0 +1,83 @@
+﻿@model IEnumerable<WebToYen.Models.FooterLink>
+@{
+    ViewData["Title"] = "Danh sách Footer Links";
+    var pager = ViewBag.Pager as WebToYen.Models.Paginate;
+}
+
+<section class="space"></section>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Danh sách Footer Links</h3>
+    <a asp-action="Create" class="btn btn-primary btn-sm rounded-pill px-3">
+        Thêm mới
+    </a>
+</div>
+
+<table class="table table-bordered table-hover align-middle text-center shadow-sm" id="footerLinkTable">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Tiêu đề</th>
+            <th>URL</th>
+            <th>Thứ tự</th>
+            <th>Nhóm</th>
+            <th>Hành động</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Title</td>
+                <td>@item.Url</td>
+                <td>@item.Order</td>
+                <td>@item.Group</td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.Id"
+                       class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                        Sửa
+                    </a>
+                    <a asp-action="Delete"
+                       asp-route-id="@item.Id"
+                       class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa link này?');">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<partial name="_Paging" model="pager" />
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#footerLinkTable').DataTable({
+                responsive: true,
+                paging: false,
+                info: false,
+                lengthChange: false,
+                searching: true,
+                language: {
+                    search: "🔍 Tìm kiếm:",
+                    zeroRecords: "Không tìm thấy dữ liệu phù hợp",
+                    infoEmpty: "",
+                    infoFiltered: ""
+                },
+                dom: 'Bfrtip',
+                buttons: [
+                    { extend: 'copyHtml5', text: '📋 Copy', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'csvHtml5', text: '📄 CSV', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'excelHtml5', text: '📊 Excel', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'pdfHtml5', text: '📝 PDF', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'print', text: '🖨️ In', className: 'btn btn-secondary btn-sm' }
+                ]
+            });
+        });
+    </script>
+}

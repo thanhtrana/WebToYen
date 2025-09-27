@@ -11,7 +11,7 @@
         </div>
 
         <div class="card-body">
-            <form asp-action="Edit">
+            <form asp-action="Edit" method="post">
                 <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
                 <input type="hidden" asp-for="Id" />
@@ -48,34 +48,28 @@
                     </div>
                 </div>
 
-                <div class="mb-3 row">
-                    <label class="col-sm-2 col-form-label">Bản đồ (Google Map)</label>
-                    <div class="col-sm-10">
-                        <input asp-for="Map" class="form-control" />
-                        <span asp-validation-for="Map" class="text-danger"></span>
-                        <td>
-                            @if (!string.IsNullOrEmpty(Model.Map))
-                            {
-                                @Html.Raw(Model.Map)
-                            }
-                            else
-                            {
-                                <span class="text-muted fst-italic">Không có</span>
-                            }
-                        </td>
 
+                <div class="mb-3 row">
+                    <label asp-for="ContactType" class="col-sm-2 col-form-label"></label>
+                    <div class="col-sm-10">
+                        <select asp-for="ContactType" class="form-select">
+                            <option value="">-- Chọn loại liên hệ --</option>
+                            <option value="Khách hàng">Khách hàng</option>
+                            <option value="Đối tác">Đối tác</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                        <span asp-validation-for="ContactType" class="text-danger"></span>
                     </div>
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="ContactType" class="form-label"></label>
-                    <select asp-for="ContactType" class="form-select">
-                        <option value="">-- Chọn loại liên hệ --</option>
-                        <option value="Khách hàng">Khách hàng</option>
-                        <option value="Đối tác">Đối tác</option>
-                        <option value="Khác">Khác</option>
-                    </select>
-                    <span asp-validation-for="ContactType" class="text-danger"></span>
+                <!-- Mục mới: Đã xử lý -->
+                <div class="mb-3 row">
+                    <div class="offset-sm-2 col-sm-10">
+                        <div class="form-check">
+                            <input asp-for="IsHandled" class="form-check-input" type="checkbox" id="IsHandled" />
+                            <label class="form-check-label" for="IsHandled">Đã xử lý</label>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="d-flex justify-content-between">

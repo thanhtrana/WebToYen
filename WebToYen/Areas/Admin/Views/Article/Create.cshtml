@@ -1,0 +1,73 @@
+﻿@model WebToYen.Models.Article
+
+@{
+    ViewData["Title"] = "Tạo mới bài viết";
+}
+
+<h1 class="mb-4">@ViewData["Title"]</h1>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label class="form-label">Tiêu đề</label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Mô tả ngắn (Intro)</label>
+        <textarea asp-for="Intro" class="form-control"></textarea>
+        <span asp-validation-for="Intro" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tác giả</label>
+        <input asp-for="Author" class="form-control" />
+        <span asp-validation-for="Author" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Chuyên mục</label>
+        <input asp-for="Category" class="form-control" />
+        <span asp-validation-for="Category" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Ngày xuất bản</label>
+        <input asp-for="PublishedAt" type="date" class="form-control" />
+        <span asp-validation-for="PublishedAt" class="text-danger"></span>
+    </div>
+
+    <h4 class="mt-4">Nội dung bài viết (Blocks)</h4>
+    <div id="blocks-container"></div>
+
+    <button type="button" class="btn btn-outline-secondary mb-3" id="add-block-btn">+ Thêm block</button>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">💾 Lưu bài viết</button>
+        <a asp-action="Index" class="btn btn-secondary ms-2">← Quay lại</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        let blockIndex = 0;
+        const container = document.getElementById("blocks-container");
+
+        document.getElementById("add-block-btn").addEventListener("click", function () {
+            const html = `
+                <div class="card mb-3 p-3">
+                    <label>Đoạn văn</label>
+                    <textarea name="Blocks[${blockIndex}].Paragraph" class="form-control"></textarea>
+
+                    <label>Ảnh</label>
+                    <input type="file" name="Blocks[${blockIndex}].ImageFile" class="form-control" />
+
+                    <label>Chú thích</label>
+                    <input name="Blocks[${blockIndex}].Caption" class="form-control" />
+                </div>`;
+            container.insertAdjacentHTML('beforeend', html);
+            blockIndex++;
+        });
+    </script>
+}

@@ -1,0 +1,125 @@
+﻿@model WebToYen.Areas.Admin.Models.AdminSearchViewModel
+@{
+    ViewBag.Title = "Search Results";
+}
+
+<h2>Kết quả tìm kiếm cho "@ViewBag.Keyword"</h2>
+
+@if (!Model.Users.Any() && !Model.Roles.Any() && !Model.Products.Any() &&
+     !Model.Categories.Any() && !Model.Orders.Any() && !Model.CustomerReviews.Any() &&
+     !Model.Reviews.Any() && !Model.Promotions.Any() && !Model.Subscribers.Any() &&
+     !Model.Contacts.Any() && !Model.Banners.Any() && !Model.Shippings.Any() &&
+     !Model.FooterLinks.Any() && !Model.Articles.Any())
+{
+    <p>Không có kết quả nào.</p>
+}
+else
+{
+    <div>
+        @* USERS *@
+        @if (Model.Users.Any())
+        {
+            <h3>Users (@Model.Users.Count)</h3>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>UserName</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in Model.Users)
+                    {
+                        <tr>
+                            <td>@u.UserName</td>
+                            <td>@u.Email</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        @* PRODUCTS *@
+        @if (Model.Products.Any())
+        {
+            <h3>Products (@Model.Products.Count)</h3>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Products)
+                    {
+                        <tr>
+                            <td>@p.Name</td>
+                            <td>@p.Description</td>
+                            <td>@p.Price.ToString("C0", new System.Globalization.CultureInfo("vi-VN"))</td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        @* ORDERS *@
+        @if (Model.Orders.Any())
+        {
+            <h3>Orders (@Model.Orders.Count)</h3>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Order Code</th>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model.Orders)
+                    {
+                        <tr>
+                            <td>@o.OrderCode</td>
+                            <td>@o.FullName</td>
+                            <td>@o.UserEmail</td>
+                            <td>@o.TotalAmount.ToString("C0", new System.Globalization.CultureInfo("vi-VN"))</td>
+
+                            <td>@o.Status</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        @* ARTICLES *@
+        @if (Model.Articles.Any())
+        {
+            <h3>Articles (@Model.Articles.Count)</h3>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Intro</th>
+                        <th>Author</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model.Articles)
+                    {
+                        <tr>
+                            <td>@a.Title</td>
+                            <td>@a.Intro</td>
+                            <td>@a.Author</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        @* Bạn có thể copy block trên để hiển thị các bảng khác (Contacts, Banners, Shippings...) tương tự *@
+    </div>
+}

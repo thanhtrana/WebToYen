@@ -1,0 +1,34 @@
+﻿@model IEnumerable<WebToYen.Models.CustomerReview>
+
+<section class="container-brand">
+    <div class="container">
+        <div class="cover">
+            <div class="home-cover">
+                <div class="container-heading row">
+                    <div class="nav-left col-12 col-lg-12">
+                        <h2 class="section-title">
+                            <span> Khách Hàng Nổi Bật </span>
+                        </h2>
+                    </div>
+                </div>
+                <div class="container-client row">
+                    @foreach (var item in Model.Take(4))   // chỉ lấy 4 khách hàng nổi bật
+                    {
+                        <div class="container-client-list col-6 col-sm-6 col-lg-3">
+                            <div class="containet-client-cover">
+                                <a asp-controller="Home" asp-action="AboutUs" class="container-client-link">
+                                    <img src="@item.ImageUrl"
+                                         alt="@item.Name"
+                                         class="container-client-img" />
+                                </a>
+                                <div class="container-client-text text-center">
+                                    @item.Name
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

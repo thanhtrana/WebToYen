@@ -1,0 +1,61 @@
+﻿@model List<WebToYen.Models.Article>
+
+<section class="container-tab-news">
+    <div class="container">
+        <div class="home-cover">
+            <h2 class="heading-left-title"><span>Tin tức mới nhất</span></h2>
+            <div class="cn-home-content position-relative">
+                <!-- Nút điều hướng -->
+                <button class="cn-home-btn arrow-left" onclick="prevSlideContainerNews()">
+                    <i class="cn-home-top-icon bi bi-chevron-left"></i>
+                </button>
+                <button class="cn-home-btn arrow-right" onclick="nextSlideContainerNews()">
+                    <i class="cn-home-top-icon bi bi-chevron-right"></i>
+                </button>
+
+                <div id="containerProductNews" class="container-news d-flex">
+                    @foreach (var article in Model)
+                    {
+                        <div class="container-home-pdt-news">
+                            <div class="cn-top-pdt-card">
+                                <a class="cn-top-pdt-card-img" asp-controller="Article" asp-action="Detail" asp-route-id="@article.Id">
+                                    <img src="@(article.Blocks.FirstOrDefault()?.ImageUrl ?? "/image/product-news.webp")"
+                                         alt="@article.Title" class="img-fluid" />
+                                    <div class="img-overlay"></div>
+                                </a>
+                            </div>
+                            <div class="article-info">
+                                <h3 class="article-info-h">
+                                    <a asp-controller="Article" asp-action="Detail" asp-route-id="@article.Id" class="article-info-title">
+                                        @article.Title
+                                    </a>
+                                </h3>
+                                <div class="article-info-user d-flex">
+                                    <p class="article-name-day">
+                                        <span class="article-name mr-3">
+                                            <i class="bi bi-person"></i> @article.Author
+                                        </span>
+                                        <span class="article-day">
+                                            <i class="bi bi-calendar4"></i> @article.PublishedAt.ToString("dd/MM/yyyy")
+                                        </span>
+                                    </p>
+                                </div>
+                                <p class="article-desc-text">
+                                    @(article.Intro?.Length > 100
+                                                                    ? article.Intro.Substring(0, 100) + "…"
+                                                                    : article.Intro)
+                            </p>
+
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+
+
+

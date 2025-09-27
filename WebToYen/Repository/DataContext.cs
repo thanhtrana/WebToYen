@@ -29,6 +29,16 @@ namespace WebToYen.Repository
 
         public DbSet<Models.OrderDraft> OrderDrafts { get; set; }
         public DbSet<Models.OrderDraftItem> OrderDraftItems { get; set; }
+        public DbSet<CompanyInfo> CompanyInfos { get; set; }
+        public DbSet<StoreLocation> StoreLocations { get; set; }
+        public DbSet<FooterLink> FooterLinks { get; set; }
+        public DbSet<ContactFormModel> ContactForms { get; set; }
+
+        public DbSet<Subscriber> Subscribers { get; set; }
+
+        public DbSet<Article> Articles { get; set; }
+        public DbSet<ArticleBlock> ArticleBlocks { get; set; }
+        public DbSet<CustomerReview> CustomerReviews { get; set; }
 
 
         public DbSet<Statistical> Statistical { get; set; }
@@ -60,6 +70,12 @@ namespace WebToYen.Repository
         .WithMany(o => o.VnpayInfos)
         .HasForeignKey(v => v.OrderId);
 
+            // ✅ Cấu hình quan hệ Article - ArticleBlock
+            modelBuilder.Entity<Article>()
+                .HasMany(a => a.Blocks)
+                .WithOne(b => b.Article)
+                .HasForeignKey(b => b.ArticleId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             base.OnModelCreating(modelBuilder);
 

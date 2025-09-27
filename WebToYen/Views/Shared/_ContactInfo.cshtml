@@ -1,0 +1,43 @@
+﻿@model WebToYen.Models.CompanyInfo
+
+<div class="col-12 col-md-6 order-2 order-md-2">
+    <div class="box-info-contact">
+        <p>
+            Cảm ơn quý khách đã lựa chọn dịch vụ của CiCi Thượng Đỉnh Yến.
+            Hy vọng quý khách hài lòng với trải nghiệm mua sắm và các sản phẩm đã lựa chọn.
+            Tại đây, chúng tôi sẽ giải đáp các thắc mắc mà quý khách hàng đang gặp phải.
+        </p>
+
+        @if (Model?.Stores != null && Model.Stores.Any())
+        {
+            <ul class="list-info">
+                @foreach (var store in Model.Stores)
+                {
+                    <li class="title-store">
+                        <p><strong>@store.StoreName</strong></p>
+                    </li>
+                    <li>
+                        <p class="icon"><i class="bi bi-geo-alt-fill"></i></p>
+                        <p><strong>@store.Address</strong></p>
+                    </li>
+                    <li>
+                        <p class="icon"><i class="bi bi-envelope-fill"></i></p>
+                        <p><strong>@store.Email</strong></p>
+                    </li>
+                    <li>
+                        <p class="icon"><i class="bi bi-telephone-fill"></i></p>
+                        <p><strong>@store.Phone</strong></p>
+                    </li>
+                    <li>
+                        <p class="icon"><i class="bi bi-clock-fill"></i></p>
+                        <p><strong>@store.WorkingHours</strong></p>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>Chưa có thông tin cửa hàng.</p>
+        }
+    </div>
+</div>

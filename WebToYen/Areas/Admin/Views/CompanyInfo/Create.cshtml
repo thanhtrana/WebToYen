@@ -1,0 +1,35 @@
+﻿@model WebToYen.Models.CompanyInfo
+
+<h2>Thêm thông tin công ty</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label>Tên công ty</label>
+        <input asp-for="CompanyName" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Địa chỉ</label>
+        <input asp-for="Address" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Mã số thuế</label>
+        <input asp-for="TaxCode" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Điện thoại</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Logo</label>
+        <input type="file" name="LogoFile" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Logo BCT</label>
+        <input type="file" name="LogoBCTFile" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-success">Lưu</button>
+</form>

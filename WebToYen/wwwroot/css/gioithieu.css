@@ -1,0 +1,554 @@
+h3 {
+  margin: 0;
+}
+
+.header-height {
+  height: 510px;
+}
+
+.introduce {
+  position: relative; /* quan trọng để corver-bg position:absolute đúng */
+  background-color: rgb(4, 61, 61);
+  padding-bottom: 60px; /* tạo khoảng cách nhưng nền không bị hở */
+}
+.introduce-bg {
+  position: relative; /* quan trọng để corver-bg position:absolute đúng */
+  background-color: rgb(210, 201, 156);
+  padding: 80px 0; /* tạo khoảng cách nhưng nền không bị hở */
+}
+
+.corver-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1; /* đẩy background xuống dưới */
+}
+
+.head-text {
+  font-family: "Pattaya", sans-serif;
+  color: rgb(250, 253, 222);
+  font-size: clamp(32px, 5vw, 72px); /* responsive font */
+  text-align: center;
+  line-height: 1.6;
+}
+
+.hrader-img-bg {
+  width: 230px;
+  height: 267px;
+  background-image: url(/image/logo_2-20201004122036.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin: 0 auto; /* căn giữa */
+}
+
+/* section 2 */
+
+.content-height {
+  height: 762px;
+}
+.content-img-bg {
+  width: 906px; /* bạn có thể để 100% nếu muốn responsive */
+  height: 38px; /* bo tròn số cho dễ */
+  background-image: url("/image/hoavan2-20200605024641.png");
+  background-size: contain; /* hoặc cover nếu muốn full */
+  background-repeat: no-repeat;
+  background-position: center;
+  margin: 0 auto; /* căn giữa */
+}
+
+.i-fonsize {
+  font-size: 30px;
+  color: rgb(250, 253, 222); /* màu icon */
+}
+
+.content-text-line {
+  color: rgb(250, 253, 222);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* img */
+.carousel-container {
+  position: relative;
+  width: 80%;
+  margin: auto;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease;
+  gap: 10px; /* khoảng cách giữa các ảnh */
+}
+
+.carousel-track img {
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Nút điều hướng */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 10px;
+  color: white;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.carousel-btn i {
+  font-size: 24px;
+}
+
+.carousel-btn.prev {
+  left: 10px;
+}
+
+.carousel-btn.next {
+  right: 10px;
+}
+
+.content-text-bt {
+  max-width: 800px; /* text không quá dài */
+  text-align: center; /* canh giữa */
+  margin: 20px auto; /* cách trên dưới 20px */
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255); /* màu chữ phù hợp với nền */
+}
+
+/* section 3 */
+
+.video-section {
+  position: relative;
+  width: 100%;
+  background-color: rgb(4, 61, 61); /* hoặc màu khác bạn muốn */
+  color: rgb(250, 253, 222);
+}
+
+.video-container {
+  width: 100%;
+  max-width: 800px; /* giới hạn chiều rộng video */
+  aspect-ratio: 16/9; /* giữ tỉ lệ 16:9 */
+}
+
+.video-container iframe {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px; /* bo góc nếu muốn */
+}
+
+.video-text {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.video-text-line {
+  font-size: 24px;
+  line-height: 1.4;
+  font-family: "Pattaya", sans-serif;
+}
+
+/* section 4 */
+
+.title-text-top {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.title-text-line {
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgb(250, 253, 222);
+    font-weight: 400;
+}
+
+.line-title {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.line-container {
+  width: 80px;
+  height: 3px;
+  background-color: #c69c6d; /* màu vàng gold nhẹ */
+  border-radius: 2px;
+}
+.line-container-bg {
+  width: 80px;
+  height: 3px;
+  background-color: rgb(4, 61, 61);
+  border-radius: 2px;
+}
+
+.title-text-content {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.title-text-ctn {
+        color: rgb(215, 203, 165);
+        font-size: 16px;
+        text-transform: uppercase;
+        text-align: center;
+        line-height: 1.4;
+}
+
+/* background img */
+
+.bg-img {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.bg-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.bg-item {
+  min-width: 100%;
+  height: 550px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: #fff;
+}
+
+/* Text dưới ảnh */
+.bg-text {
+  font-size: 14px;
+  text-align: center;
+  padding: 15px;
+  color: rgb(250, 253, 222);
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+.bg-text h3 {
+  font-size: 18px;
+}
+.bg-text .btn {
+  padding: 10px 25px; /* tăng chiều cao + chiều ngang */
+  font-size: 1rem; /* tăng chữ */
+  border: none;
+  color: rgb(250, 253, 222);
+  background: linear-gradient(
+    270deg,
+    rgba(179, 137, 76, 1),
+    rgba(227, 181, 118, 1)
+  );
+  border-radius: 5px;
+  transition: transform 0.3s ease;
+}
+
+.bg-text .btn:hover {
+  transform: scale(1.05);
+}
+
+/* Nút */
+.bg-img-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #fff;
+  padding: 10px 15px;
+  cursor: pointer;
+  z-index: 10;
+}
+.bg-img-btn.prev {
+  left: 10px;
+}
+.bg-img-btn.next {
+  right: 10px;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .bg-item {
+    min-width: 50%;
+  }
+}
+@media (min-width: 1200px) {
+  .bg-item {
+    min-width: 33.33%;
+  }
+}
+
+/* Section 5 */
+.review-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 30px;
+}
+
+.review-track {
+  display: flex;
+  transition: transform 0.5s linear;
+}
+
+.review-item {
+  flex: 0 0 calc(33.333% - 20px);
+  margin: 0 10px;
+  text-align: center;
+}
+
+.review-img {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+}
+
+.review-text {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.review-text h3 {
+  font-size: 1rem;
+  margin: 16px 0;
+}
+
+.review-text p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.review-img-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.review-img-btn.prev {
+  left: 10px;
+}
+.review-img-btn.next {
+  right: 10px;
+}
+
+@media (max-width: 1199px) {
+  .review-item {
+    flex: 0 0 calc(50% - 20px);
+  }
+}
+@media (max-width: 768px) {
+  .review-item {
+    flex: 0 0 calc(100% - 20px);
+  }
+}
+
+/*Section 6  */
+
+/* Bố cục 2 cột */
+.ceo-section {
+  display: flex;
+  align-items: flex-start; /* ảnh và text đều bắt đầu từ trên */
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Ảnh to hơn */
+.ceo-img-bg {
+  width: 550px;
+  height: 650px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Text */
+.ceo-text {
+  flex: 1;
+  max-width: 500px;
+  margin-top: 120px; /* đẩy chữ xuống thấp hơn ảnh */
+}
+
+.ceo-title-text-line {
+  color: rgb(4, 61, 61);
+  font-size: 30px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.ceo-line-title {
+  width: 100%;
+  display: flex;
+  justify-content: center; /* căn giữa */
+  margin: 20px 0; /* có khoảng cách trên dưới để nó nằm giữa text */
+}
+
+.ceo-line-container-bg {
+  width: 80px;
+  height: 3px;
+  background: rgb(4, 61, 61);
+}
+
+.ceo-title-text-ctn {
+  color: rgb(4, 61, 61);
+  font-size: 18px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.2;
+  margin-top: 20px; /* để line nằm giữa, có text trên và dưới */
+}
+
+.ceo-text-rv {
+  color: rgb(4, 61, 61);
+  font-size: 14px;
+  text-align: justify;
+  line-height: 1.6;
+  margin-top: 30px; /* thêm khoảng cách dưới line */
+}
+
+
+
+/* Divider (giữa Section 6 và Section 7) */
+.btn-top-bg {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: -100px;   /* overlap Section 6 */
+  margin-bottom: -100px; /* overlap Section 7 */
+  z-index: 5; /* nổi lên trên */
+}
+
+.btn-top-bg-img {
+  position: relative;
+}
+
+.btn-top-img {
+  width: 170px;
+  height: 170px;
+  background-image: url('/image/btn-bg.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Section 7 */
+
+/* Chữ tự co */
+.btn-text-title {
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 15px 0;
+  text-align: center;
+}
+
+.btn-text-contact {
+  font-size: clamp(14px, 1.5vw, 18px);
+  line-height: 1.5;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.btn-address-phone{
+  font-weight: 700;
+}
+
+/* Form responsive */
+.btn-content-form form input,
+.btn-content-form form textarea {
+  font-size: clamp(13px, 1.2vw, 16px);
+}
+
+/* Video responsive */
+.btn-video-link iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9; /* giữ tỉ lệ màn hình */
+  border-radius: 8px;
+}
+
+.btn-text-top{
+  margin-top: 126px;
+  font-size: 24px;
+    line-height: 1.4;
+    font-family: "Pattaya", sans-serif;
+    color: rgb(250, 253, 222);
+}
+.btn-text-contact{
+  margin-bottom: 50px;
+      color: rgb(215, 203, 165);
+}
+
+h3.btn-address-name {
+    font-size: 20px;
+    font-weight: 400;
+}
+.btn-content-address{
+  color: rgb(215, 203, 165);
+}
+.btn-address-text{
+  font-size: 14px;
+  line-height: 1.6;
+}
+.btn-text-contact{
+
+
+}
+.btn-contact-title{
+  color: rgb(215, 203, 165);
+  font-size: 18px;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.btn-video-text{
+    font-size: 14px;
+  line-height: 1.6;
+    color: rgb(215, 203, 165);
+}
+.form-bg{
+      background-color: rgb(215, 203, 165);
+}
+
+.btn-color{
+  background: linear-gradient(270deg, rgba(227, 181, 118, 1.0), rgba(179, 136, 76, 1.0));
+}

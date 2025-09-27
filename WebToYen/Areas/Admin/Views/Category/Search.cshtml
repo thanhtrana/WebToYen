@@ -1,0 +1,103 @@
+﻿@model IEnumerable<Category>
+@{
+    ViewData["title"] = "Kết quả tìm kiếm danh mục";
+    var pager = ViewBag.Pager as WebToYen.Models.Paginate;
+    var keyword = ViewBag.Keyword as string ?? "";
+}
+
+<section class="space"></section>
+
+
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Kết quả tìm kiếm cho: "@keyword"</h3>
+    <a asp-action="Create" asp-controller="Category" class="btn btn-success btn-sm rounded-pill px-4">+ Thêm danh mục</a>
+</div>
+
+@if (TempData["warning"] != null)
+{
+    <div class="alert alert-warning">@TempData["warning"]</div>
+}
+<!-- Thanh search -->
+<form method="get" asp-action="Search" asp-controller="Category" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control" placeholder="Tìm kiếm danh mục..." value="@keyword" />
+        <button class="btn btn-primary">Tìm</button>
+    </div>
+</form>
+
+
+<table class="table table-bordered table-hover align-middle text-center" id="myTable">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Tên</th>
+            <th>Slug</th>
+            <th>Danh mục cha</th>
+            <th>Thứ tự</th>
+            <th>Kích hoạt</th>
+            <th>Ảnh</th>
+            <th>Sửa</th>
+            <th>Xóa</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CategoryId</td>
+                <td>@item.Name</td>
+                <td>@item.Slug</td>
+                <td>@item.ParentCategory?.Name</td>
+                <td>@item.DisplayOrder</td>
+                <td>@(item.IsActive ? "Có" : "Không")</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.Image))
+                    {
+                        <img src="@Url.Content("~/media/categories/" + item.Image)" width="80" class="rounded" />
+                    }
+                    else
+                    {
+                        <span class="text-muted fst-italic">Không có ảnh</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-controller="Category" asp-route-id="@item.CategoryId" class="btn btn-sm btn-outline-primary rounded-pill px-3">Sửa</a>
+                </td>
+                <td>
+                    <a asp-action="Delete" asp-controller="Category" asp-route-id="@item.CategoryId" class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="return confirm('Bạn có chắc chắn muốn xóa danh mục này?');">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<partial name="_Paging" model="pager" />
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#myTable').DataTable({
+                responsive: true,
+                paging: false,
+                info: false,
+                lengthChange: false,
+                searching: false,
+                language: {
+                    search: "🔍 Tìm kiếm:",
+                    zeroRecords: "Không tìm thấy dữ liệu phù hợp",
+                    infoEmpty: "",
+                    infoFiltered: ""
+                },
+                dom: 'Bfrtip',
+                buttons: [
+                    { extend: 'copyHtml5', text: '📋 Copy', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'csvHtml5', text: '📄 CSV', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'excelHtml5', text: '📊 Excel', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'pdfHtml5', text: '📝 PDF', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'print', text: '🖨️ In', className: 'btn btn-secondary btn-sm' }
+                ]
+            });
+        });
+    </script>
+}

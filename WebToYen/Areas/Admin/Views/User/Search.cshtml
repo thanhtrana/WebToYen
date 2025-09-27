@@ -1,0 +1,103 @@
+﻿@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Tìm kiếm người dùng";
+    var keyword = ViewBag.Keyword as string ?? "";
+}
+
+<section class="space"></section>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Kết quả tìm kiếm người dùng</h3>
+    <a class="btn btn-success" asp-action="Create" asp-controller="User">+ Thêm Người Dùng</a>
+</div>
+
+<!-- Thanh search -->
+<form method="get" asp-action="Search" asp-controller="User" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control"
+               placeholder="Tìm kiếm theo Tên đăng nhập, Email, SĐT..."
+               value="@keyword" />
+        <button class="btn btn-primary">Tìm</button>
+    </div>
+    <small class="text-muted">
+        Nhập tên đăng nhập, email hoặc số điện thoại để tìm kiếm.
+    </small>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">Không tìm thấy người dùng nào phù hợp với từ khóa "@keyword".</div>
+}
+
+<table class="table table-bordered table-hover align-middle text-center" id="searchTable">
+    <thead class="table-dark">
+        <tr>
+            <th>UserId</th>
+            <th>Tên đăng nhập</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Quyền</th>
+            <th>Thao Tác</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var userWithRoles in Model)
+        {
+            <tr>
+                <td>@userWithRoles.User.Id</td>
+                <td>@userWithRoles.User.UserName</td>
+                <td>@userWithRoles.User.Email</td>
+                <td>@userWithRoles.User.PhoneNumber</td>
+                <td>@userWithRoles.RoleName</td>
+
+                @if (userWithRoles.User.Id != ViewBag.LoggedInUserId && userWithRoles.RoleName != "Manager")
+                {
+                    <td>
+                        <a asp-action="Edit" asp-controller="User" asp-route-id="@userWithRoles.User.Id"
+                           class="btn btn-sm btn-outline-warning rounded-pill px-3">Sửa</a>
+                    </td>
+                    <td>
+                        <a asp-action="Delete" asp-controller="User" asp-route-id="@userWithRoles.User.Id"
+                           class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                           onclick="return confirm('Bạn có chắc muốn xóa người dùng này không?');">Xóa</a>
+                    </td>
+                }
+                else
+                {
+                    <td><span class="text-muted">Không thể thao tác</span></td>
+                    <td></td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#searchTable').DataTable({
+                responsive: true,
+                paging: false,
+                info: false,
+                lengthChange: false,
+                searching: false,
+                language: {
+                    search: "🔍 Tìm kiếm:",
+                    zeroRecords: "Không tìm thấy dữ liệu phù hợp",
+                    infoEmpty: "",
+                    infoFiltered: ""
+                },
+                dom: 'Bfrtip',
+                buttons: [
+                    { extend: 'copyHtml5', text: '📋 Copy', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'csvHtml5', text: '📄 CSV', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'excelHtml5', text: '📊 Excel', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'pdfHtml5', text: '📝 PDF', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'print', text: '🖨️ In', className: 'btn btn-secondary btn-sm' }
+                ]
+            });
+        });
+    </script>
+}

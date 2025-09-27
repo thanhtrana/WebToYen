@@ -25,20 +25,20 @@
                                     <li>
                                         <a href="#">Sản phẩm <i class="hd-top-mb-right bi bi-chevron-right"></i></a>
                                         <ul class="hd-top-mb-ul">
-                                            <li><a href="/to-yen.html">Tổ yến</a></li>
-                                            <li><a href="/collection/toyentho.html">Yến chưng tươi</a></li>
-                                            <li><a href="#">Yến chưng sẵn</a></li>
-                                            <li><a href="#">CiCi Skin Aura</a></li>
-                                            <li><a href="/collection/yencaocap.html">Set quà biếu cao cấp</a></li>
-                                            <li><a href="#">Fer Valley</a></li>
-                                            <li><a href="#">Sét quà tết</a></li>
+                                            <li><a asp-controller="Product" asp-action="Details" asp-route-slug="to-yen">Tổ yến</a></li>
+                                            <li><a asp-controller="Product" asp-action="Details" asp-route-slug="toyentho">Yến chưng tươi</a></li>
+                                            <li><a asp-controller="Product" asp-action="Details" asp-route-slug="yenchungsan">Yến chưng sẵn</a></li>
+                                            <li><a asp-controller="Product" asp-action="Details" asp-route-slug="cici-skin-aura">CiCi Skin Aura</a></li>
+                                            <li><a asp-controller="Product" asp-action="Details" asp-route-slug="yencaocap">Set quà biếu cao cấp</a></li>
+                                            <li><a asp-controller="Product" asp-action="Details" asp-route-slug="fer-valley">Fer Valley</a></li>
+                                            <li><a asp-controller="Product" asp-action="Details" asp-route-slug="set-qua-tet">Sét quà tết</a></li>
                                         </ul>
                                     </li>
-                                    <li><a href="#">Khuyến mãi</a></li>
-                                    <li><a href="#">Tin tức</a></li>
+                                    <li><a asp-controller="Promotion" asp-action="Index">Khuyến mãi</a></li>
+                                    <li><a asp-controller="Article" asp-action="Index">Tin tức</a></li>
                                     <li><a asp-action="Contact" asp-controller="Home">Liên hệ</a></li>
-                                    <li><a href="#">Về chúng tôi</a></li>
-                                    <li><a href="#">Chính sách đại lý</a></li>
+                                    <li><a asp-controller="Home" asp-action="AboutUs">Về chúng tôi</a></li>
+                                    <li><a asp-controller="Policy" asp-action="PrivacyPolicy">Chính sách đại lý</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -89,19 +89,17 @@
                                 <button type="button" class="btn btn-link p-0 border-0">
                                     <i class="bi bi-person"></i>
                                 </button>
-
                             </div>
                             <div class="account-info d-none d-lg-block">
                                 @if (User.Identity?.IsAuthenticated ?? false)
                                 {
                                     <div class="text-primary">Xin chào,</div>
                                     <div><strong>@User.Identity.Name</strong></div>
-
                                 }
                                 else
                                 {
                                     <div class="account-login-text">
-                                        <span><a asp-controller="Account" asp-action="Login"> Đăng nhập</a></span> 
+                                        <span><a asp-controller="Account" asp-action="Login"> Đăng nhập</a></span>
                                         /
                                         <span><a asp-controller="Account" asp-action="Register"> Đăng ký</a></span>
                                     </div>
@@ -132,7 +130,6 @@
                             }
                         </ul>
                     </div>
-
 
                     @await Component.InvokeAsync("MiniCart")
                 </div>
@@ -171,11 +168,11 @@
                                 <ul class="navbar-ul d-flex">
                                     <li><a asp-action="Index" asp-controller="Home">Trang chủ</a></li>
                                     @await Component.InvokeAsync("NavbarCategories")
-                                    <li><a href="#">Khuyến Mãi</a></li>
-                                    <li><a href="#">Tin Tức</a></li>
-                                    <li><a asp-action="Contact" asp-controller="Home">Liên Hệ</a></li>
-                                    <li><a href="#">Về Chúng Tôi</a></li>
-                                    <li><a href="#">Chính Sách Đại Lý</a></li>
+                                    <li><a asp-controller="Promotion" asp-action="Index">Khuyến Mãi</a></li>
+                                    <li><a asp-controller="Article" asp-action="Index">Tin Tức</a></li>
+                                    <li><a asp-action="Contact" asp-controller="Home">Liên hệ</a></li>
+                                    <li><a asp-controller="Home" asp-action="AboutUs">Về chúng tôi</a></li>
+                                    <li><a asp-controller="Policy" asp-action="PrivacyPolicy">Chính sách đại lý</a></li>
                                 </ul>
                             </nav>
                         </div>

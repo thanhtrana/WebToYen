@@ -28,8 +28,52 @@ namespace WebToYen.Areas.Admin.Controllers
             return View(contact);
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Search(string keyword, int page = 1)
+        {
+            const int pageSize = 10;
+            if (page < 1) page = 1;
 
-        [Route("Edit")]
+            var query = _dataContext.Contacts.AsQueryable();
+
+            if (!string.IsNullOrEmpty(keyword))
+            {
+                keyword = keyword.Trim().ToLower();
+                query = query.Where(c =>
+                    c.Name.ToLower().Contains(keyword) ||
+                    c.Email.ToLower().Contains(keyword) ||
+                    c.Phone.Contains(keyword) ||
+                    (!string.IsNullOrEmpty(c.Description) && c.Description.ToLower().Contains(keyword)) ||
+                    (!string.IsNullOrEmpty(c.ContactType) && c.ContactType.ToLower().Contains(keyword))
+                );
+            }
+
+            int totalItems = await query.CountAsync();
+            int recSkip = (page - 1) * pageSize;
+
+            var data = await query
+                .OrderByDescending(c => c.CreatedAt)
+                .Skip(recSkip)
+                .Take(pageSize)
+                .ToListAsync();
+
+            var pager = new Paginate(totalItems, page, pageSize);
+            ViewBag.Pager = pager;
+            ViewBag.Keyword = keyword;
+
+            if (!data.Any())
+            {
+                TempData["warning"] = "Không tìm thấy kết quả nào phù hợp với từ khóa.";
+            }
+
+            return View(data); // => Search.cshtml
+        }
+
+
+
+
+
+        //[Route("Edit")]
         public async Task<IActionResult> Edit(int Id)
         {
             Contact contact = await _dataContext.Contacts.FindAsync(Id);
@@ -67,7 +111,7 @@ namespace WebToYen.Areas.Admin.Controllers
 
 
 
-        [Route("Edit")]
+        //[Route("Edit")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Contact contact)
@@ -89,9 +133,11 @@ namespace WebToYen.Areas.Admin.Controllers
             existingContact.Email = contact.Email;
             existingContact.Phone = contact.Phone;
             existingContact.Description = contact.Description;
-            existingContact.Map = contact.Map;
             existingContact.ContactType = contact.ContactType;
             existingContact.CreatedAt = contact.CreatedAt;
+
+            // CẬP NHẬT TRẠNG THÁI ĐÃ XỬ LÝ
+            existingContact.IsHandled = contact.IsHandled;
 
             try
             {
@@ -107,25 +153,25 @@ namespace WebToYen.Areas.Admin.Controllers
             return RedirectToAction("Index");
         }
 
+
+
+
         public async Task<IActionResult> Delete(int id)
         {
-            // Lấy sản phẩm kèm theo danh sách ảnh phụ
-            var contact = await _dataContext.Contacts
-                .FirstOrDefaultAsync(p => p.Id == id);
+            var contact = await _dataContext.Contacts.FirstOrDefaultAsync(p => p.Id == id);
 
             if (contact == null)
             {
                 return NotFound();
             }
 
-
-            // Xóa sản phẩm
             _dataContext.Contacts.Remove(contact);
             await _dataContext.SaveChangesAsync();
 
-            TempData["error"] = "Sản phẩm đã được xóa.";
+            TempData["success"] = "Liên hệ đã được xóa.";
             return RedirectToAction("Index");
         }
+
 
 
     }

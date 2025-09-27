@@ -27,36 +27,58 @@ namespace WebToYen.Areas.Admin.Controllers
 
         }
 
+        // GET: /Admin/User
+        [HttpGet]
         public async Task<IActionResult> Index(int page = 1)
         {
             const int pageSize = 10;
+            if (page < 1) page = 1;
 
-            if (page < 1)
-            {
-                page = 1;
-            }
-
-            // Đếm tổng số dòng trong bảng Category
             int totalItems = await _dataContext.Users.CountAsync();
-
-            // Tính số dòng cần bỏ qua
             int recSkip = (page - 1) * pageSize;
 
-            // Lấy dữ liệu phân trang từ database
-            var data = await _dataContext.Users
-                .OrderByDescending(c => c.Id)
+            var users = await _dataContext.Users
+                .OrderByDescending(u => u.Id)
                 .Skip(recSkip)
                 .Take(pageSize)
                 .ToListAsync();
 
-            // Tạo đối tượng phân trang
-            var pager = new Paginate(totalItems, page, pageSize);
-
-            // Truyền phân trang qua ViewBag (hoặc ViewModel nếu bạn muốn rõ ràng hơn)
-            ViewBag.Pager = pager;
-
-            return View(data);
+            ViewBag.Pager = new Paginate(totalItems, page, pageSize);
+            ViewBag.Keyword = ""; // để giữ giá trị search khi vào Index
+            return View(users);
         }
+
+        // GET: /Admin/User/Search
+        [HttpGet]
+        public async Task<IActionResult> Search(string keyword, int page = 1)
+        {
+            const int pageSize = 10;
+            if (page < 1) page = 1;
+
+            if (string.IsNullOrWhiteSpace(keyword))
+                return RedirectToAction("Index");
+
+            keyword = keyword.Trim();
+
+            var query = _dataContext.Users
+                .Where(u => u.UserName.Contains(keyword)
+                         || u.Email.Contains(keyword)
+                         || u.PhoneNumber.Contains(keyword));
+
+            int totalItems = await query.CountAsync();
+            int recSkip = (page - 1) * pageSize;
+
+            var users = await query
+                .OrderByDescending(u => u.Id)
+                .Skip(recSkip)
+                .Take(pageSize)
+                .ToListAsync();
+
+            ViewBag.Pager = new Paginate(totalItems, page, pageSize);
+            ViewBag.Keyword = keyword; // giữ lại từ khóa trong input
+            return View("Index", users); // dùng lại view Index
+        }
+
 
 
         [HttpGet]

@@ -4,13 +4,33 @@
     var pager = ViewBag.Pager as WebToYen.Models.Paginate;
 }
 
+
 <section class="space"></section>
+
+
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h3>Danh sách sản phẩm</h3>
     <a asp-action="Create" asp-controller="Product" class="btn btn-success btn-sm rounded-pill px-4">+ Thêm sản phẩm</a>
 </div>
 
+
+@if (TempData["warning"] != null)
+{
+    <div class="alert alert-warning">@TempData["warning"]</div>
+}
+
+
+<!-- Thanh search -->
+<form method="get" asp-action="Search" asp-controller="Product" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control"
+               placeholder="Tìm kiếm theo Tên, Mô tả hoặc Danh mục..."
+               value="@ViewBag.Keyword" />
+        <button class="btn btn-primary">Tìm</button>
+    </div>
+    <small class="text-muted">Nhập tên sản phẩm, mô tả hoặc tên danh mục để tìm kiếm.</small>
+</form>
 <table class="table table-bordered table-hover align-middle text-center" id="myTable">
     <thead class="table-dark">
         <tr>
@@ -31,16 +51,7 @@
             <tr>
                 <td>@item.ProductId</td>
                 <td>@item.Name</td>
-                <td>
-                    @if (!string.IsNullOrEmpty(item.Description) && item.Description.Length > 60)
-                    {
-                        @(item.Description.Substring(0, 60) + "...")
-                    }
-                    else
-                    {
-                        @item.Description
-                    }
-                </td>
+                <td>@(item.Description?.Length > 60 ? item.Description.Substring(0, 60) + "..." : item.Description)</td>
                 <td>@item.Price.ToString("N0") đ</td>
                 <td>
                     @if (!string.IsNullOrEmpty(item.Image))
@@ -82,7 +93,7 @@
                 paging: false,
                 info: false,
                 lengthChange: false,
-                searching: true,
+                searching: false,
                 language: {
                     search: "🔍 Tìm kiếm:",
                     zeroRecords: "Không tìm thấy dữ liệu phù hợp",
@@ -91,31 +102,11 @@
                 },
                 dom: 'Bfrtip',
                 buttons: [
-                    {
-                        extend: 'copyHtml5',
-                        text: '📋 Copy',
-                        className: 'btn btn-secondary btn-sm'
-                    },
-                    {
-                        extend: 'csvHtml5',
-                        text: '📄 CSV',
-                        className: 'btn btn-secondary btn-sm'
-                    },
-                    {
-                        extend: 'excelHtml5',
-                        text: '📊 Excel',
-                        className: 'btn btn-secondary btn-sm'
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        text: '📝 PDF',
-                        className: 'btn btn-secondary btn-sm'
-                    },
-                    {
-                        extend: 'print',
-                        text: '🖨️ In',
-                        className: 'btn btn-secondary btn-sm'
-                    }
+                    { extend: 'copyHtml5', text: '📋 Copy', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'csvHtml5', text: '📄 CSV', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'excelHtml5', text: '📊 Excel', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'pdfHtml5', text: '📝 PDF', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'print', text: '🖨️ In', className: 'btn btn-secondary btn-sm' }
                 ]
             });
         });

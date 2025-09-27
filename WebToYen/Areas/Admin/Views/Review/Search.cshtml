@@ -1,0 +1,119 @@
+﻿@model IEnumerable<Review>
+@{
+    ViewData["Title"] = "Kết quả tìm kiếm Review";
+    var keyword = ViewBag.Keyword as string ?? "";
+    var pager = ViewBag.Pager as WebToYen.Models.Paginate;
+}
+
+<section class="space"></section>
+
+@if (TempData["warning"] != null)
+{
+    <div class="alert alert-warning">@TempData["warning"]</div>
+}
+
+<!-- Thanh search giống Review List -->
+<form method="get" asp-action="Search" asp-controller="Review" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control"
+               placeholder="Tìm kiếm theo Tên, Email, Nội dung hoặc Sản phẩm..."
+               value="@keyword" />
+        <button class="btn btn-primary">Tìm</button>
+    </div>
+    <small class="text-muted">Nhập từ khóa để tìm kiếm đánh giá.</small>
+</form>
+
+<h3>Kết quả tìm kiếm cho: "@keyword"</h3>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">Không tìm thấy kết quả phù hợp.</div>
+}
+else
+{
+    <table class="table table-bordered table-hover align-middle text-center" id="myTable">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Sản phẩm</th>
+                <th>Tên</th>
+                <th>Email</th>
+                <th>Số điện thoại</th>
+                <th>Rating</th>
+                <th>Tiêu đề</th>
+                <th>Nội dung</th>
+                <th>Ngày tạo</th>
+                <th>Loại</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Product?.Name</td>
+                    <td>@item.Name</td>
+                    <td>@item.Email</td>
+                    <td>@item.Phone</td>
+                    <td>
+                        @if (item.Rating.HasValue)
+                        {
+                            for (int i = 0; i < item.Rating; i++)
+                            {
+                                <i class="bi bi-star-fill text-warning"></i>
+                            }
+                            for (int i = item.Rating.Value; i < 5; i++)
+                            {
+                                <i class="bi bi-star text-secondary"></i>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted fst-italic">Không đánh giá</span>
+                        }
+                    </td>
+                    <td>@item.Title</td>
+                    <td>@(item.Content?.Length > 50 ? item.Content.Substring(0, 50) + "…" : item.Content)</td>
+                    <td>@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@item.Type</td>
+                    <td>
+                        <a asp-action="ViewReview" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Chi tiết</a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Xóa đánh giá này?');">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <partial name="_Paging" model="pager" />
+}
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#myTable').DataTable({
+                responsive: true,
+                paging: false,
+                info: false,
+                lengthChange: false,
+                searching: false, // search server-side
+                language: {
+                    search: "🔍 Tìm kiếm:",
+                    zeroRecords: "Không tìm thấy dữ liệu phù hợp",
+                    infoEmpty: "",
+                    infoFiltered: ""
+                },
+                dom: 'Bfrtip',
+                buttons: [
+                    { extend: 'copyHtml5', text: '📋 Copy', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'csvHtml5', text: '📄 CSV', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'excelHtml5', text: '📊 Excel', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'pdfHtml5', text: '📝 PDF', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'print', text: '🖨️ In', className: 'btn btn-secondary btn-sm' }
+                ]
+            });
+        });
+    </script>
+}

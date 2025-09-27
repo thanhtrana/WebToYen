@@ -1,0 +1,49 @@
+﻿@model IEnumerable<WebToYen.Models.CustomerReview>
+
+@{
+    ViewData["Title"] = "Customer Reviews";
+}
+
+<h2>Customer Reviews</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">+ Thêm Review</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Tên</th>
+            <th>Tiêu đề</th>
+            <th>Nội dung</th>
+            <th>Ảnh</th>
+            <th>Ngày tạo</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var review in Model)
+        {
+            <tr>
+                <td>@review.Name</td>
+                <td>@review.Title</td>
+                <td>@review.Content</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(review.ImageUrl))
+                    {
+                        <img src="@review.ImageUrl" width="100" />
+                    }
+                </td>
+                <td>@review.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@review.Id" class="btn btn-sm btn-warning">Sửa</a>
+
+                    <form asp-action="Delete" asp-route-id="@review.Id" method="post" style="display:inline"
+                          onsubmit="return confirm('Bạn có chắc chắn muốn xóa review này không?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -80,6 +80,8 @@ builder.Services.AddAuthentication()
         options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
     });
 
+builder.Services.AddTransient<WebToYen.Services.EmailService>();
+
 // Momo VnPay API
 builder.Services.AddScoped<IVnPayService, VnPayService>();
 

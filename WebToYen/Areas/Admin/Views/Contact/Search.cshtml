@@ -1,0 +1,65 @@
+﻿@model IEnumerable<WebToYen.Models.Contact>
+@{
+    ViewData["title"] = "Kết quả tìm kiếm liên hệ";
+    var pager = ViewBag.Pager as WebToYen.Models.Paginate;
+}
+
+<section class="space"></section>
+
+<h3 class="mb-3">Tìm kiếm liên hệ</h3>
+@if (TempData["warning"] != null)
+{
+    <div class="alert alert-warning">@TempData["warning"]</div>
+}
+<form method="get" asp-action="Search" asp-controller="Contact" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control"
+               placeholder="Nhập tên, email hoặc số điện thoại"
+               value="@ViewBag.Keyword" />
+        <button class="btn btn-primary">Tìm</button>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">Không tìm thấy kết quả nào.</div>
+}
+else
+{
+    <table class="table table-bordered table-hover text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Họ và Tên</th>
+                <th>Email</th>
+                <th>SĐT</th>
+                <th>Nội dung</th>
+                <th>Loại</th>
+                <th>Ngày gửi</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.Email</td>
+                    <td>@item.Phone</td>
+                    <td>@item.Description</td>
+                    <td>@item.ContactType</td>
+                    <td>@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@(item.IsHandled ? "✓ Đã xử lý" : "Chưa xử lý")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id">Sửa</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <partial name="_Paging" model="pager" />
+}

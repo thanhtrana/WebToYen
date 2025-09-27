@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using WebToYen.Models;
 using WebToYen.Repository;
 
 namespace WebToYen.Areas.Admin.Controllers
@@ -27,6 +28,34 @@ namespace WebToYen.Areas.Admin.Controllers
 
             return View(reviews);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Search(string keyword)
+        {
+            var query = _dataContext.Reviews
+                .Include(r => r.Product)
+                .AsQueryable();
+
+            if (!string.IsNullOrEmpty(keyword))
+            {
+                keyword = keyword.ToLower();
+                query = query.Where(r =>
+                    (!string.IsNullOrEmpty(r.Name) && r.Name.ToLower().Contains(keyword)) ||
+                    (!string.IsNullOrEmpty(r.Email) && r.Email.ToLower().Contains(keyword)) ||
+                    (!string.IsNullOrEmpty(r.Content) && r.Content.ToLower().Contains(keyword)) ||
+                    (r.Product != null && r.Product.Name.ToLower().Contains(keyword))
+                );
+            }
+
+            var result = await query
+                .OrderByDescending(r => r.CreatedAt)
+                .ToListAsync();
+
+            ViewBag.Keyword = keyword;
+            return View("Index", result); // 🔥 Dùng lại view Index
+        }
+
+
 
 
         // Xem chi tiết 1 review

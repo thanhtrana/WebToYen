@@ -22,6 +22,28 @@ namespace WebToYen.Areas.Admin.Controllers
             var roles = await _roleManager.Roles.OrderByDescending(r => r.Name).ToListAsync();
             return View(roles);
         }
+
+
+        [HttpGet]
+        [Route("Admin/Role/Search")]
+        public async Task<IActionResult> Search(string keyword)
+        {
+            if (string.IsNullOrWhiteSpace(keyword))
+                return RedirectToAction("Index");
+
+            keyword = keyword.Trim();
+
+            var roles = await _roleManager.Roles
+                .Where(r => r.Name.Contains(keyword))
+                .OrderByDescending(r => r.Name)
+                .ToListAsync();
+
+            ViewBag.Keyword = keyword;
+            return View("Search", roles);
+        }
+
+
+
         [HttpGet]
         [Route("Admin/Role/Create")]
         public IActionResult Create()

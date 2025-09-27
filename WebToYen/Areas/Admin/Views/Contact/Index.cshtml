@@ -6,13 +6,21 @@
 
 <section class="space"></section>
 
+@if (TempData["warning"] != null)
+{
+    <div class="alert alert-warning">@TempData["warning"]</div>
+}
+<form method="get" asp-action="Search" asp-controller="Contact" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control"
+               placeholder="Nhập tên, email hoặc số điện thoại"
+               value="@ViewBag.Keyword" />
+        <button class="btn btn-primary">Tìm</button>
+    </div>
+</form>
+
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h3 class="mb-0">Danh sách liên hệ</h3>
-    <a asp-action="Create"
-       asp-controller="Contact"
-       class="btn btn-success btn-sm rounded-pill px-4">
-        + Thêm liên hệ
-    </a>
 </div>
 
 <table class="table table-bordered table-hover align-middle text-center shadow-sm" id="myTable">
@@ -25,7 +33,7 @@
             <th>Nội dung</th>
             <th>Loại liên hệ</th>
             <th>Ngày gửi</th>
-            <th>Bản đồ</th>
+            <th>Đã xử lý</th>
             <th>Hành động</th>
         </tr>
     </thead>
@@ -50,17 +58,16 @@
                 <td>@item.ContactType</td>
                 <td>@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
                 <td>
-                    @if (!string.IsNullOrEmpty(item.Map))
+                    @if (item.IsHandled)
                     {
-                        <div class="map-container">
-                            @Html.Raw(item.Map)
-                        </div>
+                        <span class="badge bg-success">✓ Đã xử lý</span>
                     }
                     else
                     {
-                        <span class="text-muted fst-italic">Không có</span>
+                        <span class="badge bg-warning text-dark">Chưa xử lý</span>
                     }
                 </td>
+
                 <td>
                     <a asp-action="Edit"
                        asp-controller="Contact"
@@ -91,7 +98,7 @@
                 paging: false,
                 info: false,
                 lengthChange: false,
-                searching: true,
+                searching: false,
                 language: {
                     search: "🔍 Tìm kiếm:",
                     zeroRecords: "Không tìm thấy dữ liệu phù hợp",

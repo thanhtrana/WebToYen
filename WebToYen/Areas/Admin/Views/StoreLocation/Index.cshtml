@@ -1,0 +1,32 @@
+﻿@model IEnumerable<WebToYen.Models.StoreLocation>
+
+<h2>Danh sách cửa hàng</h2>
+<a href="/Admin/StoreLocation/Create" class="btn btn-primary">Thêm cửa hàng</a>
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Tên cửa hàng</th>
+            <th>Địa chỉ</th>
+            <th>Điện thoại</th>
+            <th>Email</th>
+            <th>Giờ làm việc</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var store in Model)
+        {
+            <tr>
+                <td>@store.StoreName</td>
+                <td>@store.Address</td>
+                <td>@store.Phone</td>
+                <td>@store.Email</td>
+                <td>@store.WorkingHours</td>
+                <td>
+                    <a href="/Admin/StoreLocation/Edit/@store.Id" class="btn btn-sm btn-warning">Sửa</a>
+                    <a href="/Admin/StoreLocation/Delete/@store.Id" class="btn btn-sm btn-danger">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

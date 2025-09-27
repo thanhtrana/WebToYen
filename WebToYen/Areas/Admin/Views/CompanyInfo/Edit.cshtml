@@ -1,0 +1,46 @@
+﻿@model WebToYen.Models.CompanyInfo
+
+<h2>Cập nhật thông tin công ty</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label>Tên công ty</label>
+        <input asp-for="CompanyName" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Địa chỉ</label>
+        <input asp-for="Address" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Mã số thuế</label>
+        <input asp-for="TaxCode" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Điện thoại</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Logo hiện tại</label><br />
+        <img src="@Model.Logo" alt="Logo" style="max-height:80px;" />
+        <br />
+        <label>Chọn logo mới</label>
+        <input type="file" name="LogoFile" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Logo BCT hiện tại</label><br />
+        <img src="@Model.LogoBCT" alt="Logo BCT" style="max-height:80px;" />
+        <br />
+        <label>Chọn logo BCT mới</label>
+        <input type="file" name="LogoBCTFile" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Cập nhật</button>
+</form>

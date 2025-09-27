@@ -1,0 +1,41 @@
+﻿@model WebToYen.Models.CompanyInfo
+
+<div class="col-12 col-md-6 col-lg-4">
+    <div class="footer-top-content footer-contact">
+        <div class="footer-logo">
+            <a href="" class="footer-logo-a">
+                <img src="@Model.Logo" alt="@Model.CompanyName" />
+            </a>
+
+            <li class="footer-address">
+                <i class="bi bi-geo-alt"></i>
+                <div class="footer-add-p">
+                    <p>@Model.CompanyName</p>
+                    <p>Địa chỉ : @Model.Address</p>
+                    <p>Mã Số Thuế : @Model.TaxCode</p>
+                    <p>Chi nhánh cửa hàng :</p>
+                    @foreach (var store in Model.Stores)
+                    {
+                        <p>@store.StoreName : @store.Address</p>
+                    }
+                </div>
+            </li>
+
+            <li class="footer-address">
+                <i class="bi bi-telephone"></i>
+                <p>@Model.Phone</p>
+            </li>
+
+            <li class="footer-address">
+                <i class="bi bi-envelope"></i>
+                <p>@Model.Email</p>
+            </li>
+
+            <div class="footer-logo-bct">
+                <a href="#">
+                    <img src="@Model.LogoBCT" alt="BCT Logo" />
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

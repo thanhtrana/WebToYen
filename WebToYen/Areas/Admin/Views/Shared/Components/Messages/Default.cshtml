@@ -1,0 +1,25 @@
+﻿@model IEnumerable<WebToYen.Models.Contact>
+
+<div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+    @if (!Model.Any())
+    {
+        <div class="dropdown-item text-center">Không có tin nhắn nào</div>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <a href="/Admin/Contact/Edit?id=@item.Id" class="dropdown-item">
+                <div class="d-flex align-items-center">
+                    <img class="rounded-circle" src="/img/user.jpg" alt="" style="width: 40px; height: 40px;">
+                    <div class="ms-2">
+                        <h6 class="fw-normal mb-0">@item.Name đã gửi liên hệ</h6>
+                        <small>@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</small>
+                    </div>
+                </div>
+            </a>
+            <hr class="dropdown-divider">
+        }
+        <a href="/Admin/Contact/Index" class="dropdown-item text-center">Xem tất cả</a>
+    }
+</div>

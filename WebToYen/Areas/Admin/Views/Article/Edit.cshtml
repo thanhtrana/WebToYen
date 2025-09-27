@@ -1,0 +1,91 @@
+﻿@model WebToYen.Models.Article
+
+@{
+    ViewData["Title"] = "Chỉnh sửa bài viết";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Tiêu đề</label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Mô tả ngắn (Intro)</label>
+        <textarea asp-for="Intro" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Tác giả</label>
+        <input asp-for="Author" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Chuyên mục</label>
+        <input asp-for="Category" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Ngày xuất bản</label>
+        <input asp-for="PublishedAt" type="date" class="form-control" />
+    </div>
+
+    <h4>Nội dung bài viết (Blocks)</h4>
+    <div id="blocks-container">
+        @{
+            int blockIndex = 0;
+        }
+        @foreach (var block in Model.Blocks)
+        {
+            <div class="card mb-3 p-3">
+                <input type="hidden" name="Blocks[@blockIndex].Id" value="@block.Id" />
+                <label>Đoạn văn</label>
+                <textarea name="Blocks[@blockIndex].Paragraph" class="form-control">@block.Paragraph</textarea>
+
+                <label>Ảnh hiện tại</label>
+                @if (!string.IsNullOrEmpty(block.ImageUrl))
+                {
+                    <img src="@block.ImageUrl" class="img-thumbnail mb-2" style="max-width:200px;" />
+                }
+
+                <label>Đổi ảnh</label>
+                <input type="file" name="Blocks[@blockIndex].ImageFile" class="form-control" />
+
+                <label>Chú thích</label>
+                <input name="Blocks[@blockIndex].Caption" class="form-control" value="@block.Caption" />
+            </div>
+            blockIndex++;
+        }
+    </div>
+
+    <button type="button" class="btn btn-secondary mb-3" id="add-block-btn">+ Thêm block</button>
+    <br />
+    <button type="submit" class="btn btn-primary">Lưu bài viết</button>
+</form>
+
+@section Scripts {
+    <script>
+        let blockIndex = @((Model.Blocks != null) ? Model.Blocks.Count : 0);
+        const container = document.getElementById("blocks-container");
+
+        document.getElementById("add-block-btn").addEventListener("click", function () {
+            const html = `
+                <div class="card mb-3 p-3">
+                    <label>Đoạn văn</label>
+                    <textarea name="Blocks[${blockIndex}].Paragraph" class="form-control"></textarea>
+
+                    <label>Ảnh</label>
+                    <input type="file" name="Blocks[${blockIndex}].ImageFile" class="form-control" />
+
+                    <label>Chú thích</label>
+                    <input name="Blocks[${blockIndex}].Caption" class="form-control" />
+                </div>`;
+            container.insertAdjacentHTML('beforeend', html);
+            blockIndex++;
+        });
+    </script>
+}

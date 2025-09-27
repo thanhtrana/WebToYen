@@ -21,36 +21,52 @@ namespace WebToYen.Areas.Admin.Controllers
             _dataContext = context;
             _environment = environment;
         }
+        // Index với phân trang Next/Prev
         public async Task<IActionResult> Index(int page = 1)
         {
             const int pageSize = 10;
+            if (page < 1) page = 1;
 
-            if (page < 1)
-            {
-                page = 1;
-            }
-
-            // Đếm tổng số dòng trong bảng Category
             int totalItems = await _dataContext.Products.CountAsync();
-
-            // Tính số dòng cần bỏ qua
             int recSkip = (page - 1) * pageSize;
 
-            // Lấy dữ liệu phân trang từ database
             var data = await _dataContext.Products
-                .OrderByDescending(c => c.ProductId)
+                .Include(p => p.Category)
+                .OrderByDescending(p => p.ProductId)
                 .Skip(recSkip)
                 .Take(pageSize)
                 .ToListAsync();
 
-            // Tạo đối tượng phân trang
-            var pager = new Paginate(totalItems, page, pageSize);
-
-            // Truyền phân trang qua ViewBag (hoặc ViewModel nếu bạn muốn rõ ràng hơn)
-            ViewBag.Pager = pager;
-
+            ViewBag.Pager = new Paginate(totalItems, page, pageSize);
             return View(data);
         }
+
+        // Search riêng
+        public async Task<IActionResult> Search(string keyword)
+        {
+            if (string.IsNullOrWhiteSpace(keyword))
+            {
+                TempData["warning"] = "Vui lòng nhập từ khóa để tìm kiếm (Tên, Mô tả hoặc Danh mục).";
+                return RedirectToAction("Index");
+            }
+            if (string.IsNullOrWhiteSpace(keyword))
+                return RedirectToAction("Index");
+
+            keyword = keyword.Trim();
+
+            var results = await _dataContext.Products
+                .Include(p => p.Category)
+                .Where(p =>
+                    p.Name.Contains(keyword) ||
+                    p.ShortDescription.Contains(keyword) ||
+                    p.Category.Name.Contains(keyword))
+                .OrderByDescending(p => p.ProductId)
+                .ToListAsync();
+
+            ViewBag.Keyword = keyword;
+            return View(results); // View riêng: Search.cshtml
+        }
+
 
         [HttpGet]
         public IActionResult Create()

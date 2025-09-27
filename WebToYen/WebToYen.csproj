@@ -32,6 +32,9 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\media\banners\" />
+    <Folder Include="wwwroot\media\companys\" />
+    <Folder Include="wwwroot\media\articles\" />
+    <Folder Include="wwwroot\media\customerreviews\" />
     <Folder Include="wwwroot\media\reviews\" />
     <Folder Include="wwwroot\media\products\" />
   </ItemGroup>

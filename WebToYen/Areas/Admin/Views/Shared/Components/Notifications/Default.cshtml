@@ -1,0 +1,13 @@
+﻿@model IEnumerable<Order>
+
+<div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+    @foreach (var order in Model)
+    {
+        <a href="@Url.Action("ViewOrder", "Order", new { ordercode = order.OrderCode, area = "Admin" })" class="dropdown-item">
+            <h6 class="fw-normal mb-0">Đơn hàng mới #@order.OrderCode</h6>
+            <small>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</small>
+        </a>
+        <hr class="dropdown-divider" />
+    }
+    <a href="@Url.Action("Index", "Order", new { area = "Admin" })" class="dropdown-item text-center">Xem tất cả</a>
+</div>

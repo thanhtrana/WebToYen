@@ -1,17 +1,41 @@
 ﻿@model IEnumerable<Category>
 @{
-    ViewData["title"] = "Category List";
+    ViewData["title"] = "Danh sách danh mục";
     var pager = ViewBag.Pager as WebToYen.Models.Paginate;
+    var keyword = ViewBag.Keyword as string ?? "";
 }
 
+
+
 <section class="space"></section>
+
+<!-- Thanh search -->
+
+
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h3>Danh sách danh mục</h3>
     <a asp-action="Create" asp-controller="Category" class="btn btn-success btn-sm rounded-pill px-4">+ Thêm danh mục</a>
 </div>
 
-<table class="table table-bordered table-hover align-middle text-center"id="myTable">
+
+@if (TempData["warning"] != null)
+{
+    <div class="alert alert-warning">@TempData["warning"]</div>
+}
+<!-- Thanh search -->
+<form method="get" asp-action="Search" asp-controller="Category" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control"
+               placeholder="Tìm kiếm theo Tên, Slug hoặc Danh mục cha..."
+               value="@ViewBag.Keyword" />
+        <button class="btn btn-primary">Tìm</button>
+    </div>
+    <small class="text-muted">Nhập tên danh mục, slug hoặc danh mục cha để tìm kiếm.</small>
+</form>
+
+
+<table class="table table-bordered table-hover align-middle text-center" id="myTable">
     <thead class="table-dark">
         <tr>
             <th>Id</th>
@@ -21,8 +45,8 @@
             <th>Thứ tự</th>
             <th>Kích hoạt</th>
             <th>Ảnh</th>
-            <th>Hành động</th>
-            <th></th>
+            <th>Sửa</th>
+            <th>Xóa</th>
         </tr>
     </thead>
     <tbody>
@@ -49,7 +73,7 @@
                     <a asp-action="Edit" asp-controller="Category" asp-route-id="@item.CategoryId" class="btn btn-sm btn-outline-primary rounded-pill px-3">Sửa</a>
                 </td>
                 <td>
-                    <a asp-action="Delete" asp-controller="Category" asp-route-id="@item.CategoryId" class="btn btn-sm btn-outline-danger rounded-pill px-3">Xóa</a>
+                    <a asp-action="Delete" asp-controller="Category" asp-route-id="@item.CategoryId" class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="return confirm('Bạn có chắc chắn muốn xóa danh mục này?');">Xóa</a>
                 </td>
             </tr>
         }
@@ -66,7 +90,7 @@
                 paging: false,
                 info: false,
                 lengthChange: false,
-                searching: true,
+                searching: false,
                 language: {
                     search: "🔍 Tìm kiếm:",
                     zeroRecords: "Không tìm thấy dữ liệu phù hợp",
@@ -75,36 +99,13 @@
                 },
                 dom: 'Bfrtip',
                 buttons: [
-                    {
-                        extend: 'copyHtml5',
-                        text: '📋 Copy',
-                        className: 'btn btn-secondary btn-sm'
-                    },
-                    {
-                        extend: 'csvHtml5',
-                        text: '📄 CSV',
-                        className: 'btn btn-secondary btn-sm'
-                    },
-                    {
-                        extend: 'excelHtml5',
-                        text: '📊 Excel',
-                        className: 'btn btn-secondary btn-sm'
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        text: '📝 PDF',
-                        className: 'btn btn-secondary btn-sm'
-                    },
-                    {
-                        extend: 'print',
-                        text: '🖨️ In',
-                        className: 'btn btn-secondary btn-sm'
-                    }
+                    { extend: 'copyHtml5', text: '📋 Copy', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'csvHtml5', text: '📄 CSV', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'excelHtml5', text: '📊 Excel', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'pdfHtml5', text: '📝 PDF', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'print', text: '🖨️ In', className: 'btn btn-secondary btn-sm' }
                 ]
             });
         });
     </script>
 }
-
-
-

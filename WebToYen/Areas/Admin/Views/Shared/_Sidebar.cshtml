@@ -1,0 +1,118 @@
+﻿<div class="sidebar pe-4 pb-3">
+    <nav class="navbar bg-light navbar-light">
+        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="navbar-brand mx-4 mb-3">
+            <h3 class="text-primary"><i class="fa fa-hashtag me-2"></i>Admin</h3>
+        </a>
+
+        <!-- Tài khoản người dùng -->
+        <div class="d-flex align-items-center ms-4 mb-4">
+            <div class="position-relative">
+                <img class="rounded-circle" src="~/img/user.jpg" alt="" style="width: 40px; height: 40px;">
+                <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+            </div>
+            <div class="ms-3">
+                <h6 class="mb-0">
+                    @(User.Identity?.IsAuthenticated ?? false ? User.Identity.Name : "Khách")
+                </h6>
+                <span>
+                    @(User.Identity?.IsAuthenticated ?? false
+                                        ? string.Join(", ", (User.Claims.FirstOrDefault(c => c.Type == "role")?.Value ?? "User"))
+                                        : "Guest")
+                </span>
+            </div>
+        </div>
+
+        <!-- Menu Sidebar -->
+        <div class="navbar-nav w-100">
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")"
+               asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                <i class="bi bi-speedometer2 me-2"></i>Dashboard
+            </a>
+
+            <!-- ✅ Quản lý công ty -->
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "CompanyInfo" ? "active" : "")"
+               asp-area="Admin" asp-controller="CompanyInfo" asp-action="Index">
+                <i class="bi bi-building me-2"></i>Company Info
+            </a>
+
+            <!-- ✅ Quản lý cửa hàng -->
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "StoreLocation" ? "active" : "")"
+               asp-area="Admin" asp-controller="StoreLocation" asp-action="Index">
+                <i class="bi bi-shop me-2"></i>Store Locations
+            </a>
+
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Category" ? "active" : "")"
+               asp-area="Admin" asp-controller="Category" asp-action="Index">
+                <i class="bi bi-tags me-2"></i>Categories
+            </a>
+
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Product" ? "active" : "")"
+               asp-area="Admin" asp-controller="Product" asp-action="Index">
+                <i class="bi bi-box-seam me-2"></i>Products
+            </a>
+
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Order" ? "active" : "")"
+               asp-area="Admin" asp-controller="Order" asp-action="Index">
+                <i class="bi bi-receipt me-2"></i>Orders
+            </a>
+
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "User" ? "active" : "")"
+               asp-area="Admin" asp-controller="User" asp-action="Index">
+                <i class="bi bi-people me-2"></i>Users
+            </a>
+
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Role" ? "active" : "")"
+               asp-area="Admin" asp-controller="Role" asp-action="Index">
+                <i class="bi bi-shield-lock me-2"></i>Roles
+            </a>
+
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Banner" ? "active" : "")"
+               asp-area="Admin" asp-controller="Banner" asp-action="Index">
+                <i class="bi bi-image me-2"></i>Home Banners
+            </a>
+
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Contact" ? "active" : "")"
+               asp-area="Admin" asp-controller="Contact" asp-action="Index">
+                <i class="bi bi-envelope me-2"></i>Contacts
+            </a>
+
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Review" ? "active" : "")"
+               asp-area="Admin" asp-controller="Review" asp-action="Index">
+                <i class="bi bi-chat-left-text me-2"></i>Reviews
+            </a>
+
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Shipping" ? "active" : "")"
+               asp-area="Admin" asp-controller="Shipping" asp-action="Index">
+                <i class="bi bi-truck me-2"></i>Shipping Fees
+            </a>
+
+            <!-- ✅ Quản lý Footer -->
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "FooterLink" ? "active" : "")"
+               asp-area="Admin" asp-controller="FooterLink" asp-action="Index">
+                <i class="bi bi-link-45deg me-2"></i>Footer Links
+            </a>
+
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Subscriber" ? "active" : "")"
+               asp-area="Admin" asp-controller="Subscriber" asp-action="Index">
+                <i class="bi bi-envelope-open me-2"></i>Subscribers
+            </a>
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Article" ? "active" : "")"
+               asp-area="Admin" asp-controller="Article" asp-action="Index">
+                <i class="bi bi-file-earmark-text me-2"></i>Article
+            </a>
+
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "CustomerReviews" ? "active" : "")"
+               asp-area="Admin" asp-controller="CustomerReviews" asp-action="Index">
+                <i class="bi bi-chat-dots me-2"></i>Customer Reviews
+            </a>
+
+
+
+            <a class="nav-item nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Coupon" ? "active" : "")"
+               asp-area="Admin" asp-controller="Coupon" asp-action="Index">
+                <i class="bi bi-ticket-perforated me-2"></i>Coupons
+            </a>
+        </div>
+
+    </nav>
+</div>

@@ -1,0 +1,152 @@
+﻿@model IEnumerable<Order>
+
+@{
+    ViewData["Title"] = "Kết quả tìm kiếm đơn hàng";
+    var pager = ViewBag.Pager as WebToYen.Models.Paginate;
+    var keyword = ViewBag.Keyword as string ?? "";
+}
+
+<section class="space"></section>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Kết quả tìm kiếm: "@keyword"</h3>
+    <a asp-action="Index" asp-controller="Order" class="btn btn-secondary btn-sm">Quay lại danh sách</a>
+</div>
+
+<section class="space"></section>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">
+        Không tìm thấy đơn hàng nào cho từ khóa "<strong>@keyword</strong>".
+    </div>
+}
+
+<!-- Thanh search giống Index -->
+<form method="get" asp-action="Search" asp-controller="Order" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control"
+               placeholder="Tìm kiếm theo Mã đơn hàng, Tên khách, Email hoặc SĐT..."
+               value="@keyword" />
+        <button class="btn btn-primary">Tìm</button>
+    </div>
+    <small class="text-muted">
+        Nhập Mã đơn hàng, Họ tên khách, Email hoặc Số điện thoại để tìm kiếm.
+    </small>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle text-center" id="myTable">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Mã đơn</th>
+                <th>Ngày đặt</th>
+                <th>Khách hàng</th>
+                <th>Địa chỉ</th>
+                <th>Thanh toán</th>
+                <th>Trạng thái</th>
+                <th>Xem</th>
+                <th>Xóa</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.OrderId</td>
+                    <td class="text-primary" style="max-width:120px; white-space:normal; word-break:break-word;">
+                        @item.OrderCode
+                    </td>
+                    <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <div><i class="bi bi-person"></i> <strong>@item.FullName</strong></div>
+                        <div><i class="bi bi-envelope"></i> @item.UserEmail</div>
+                        <div><i class="bi bi-telephone"></i> @item.Phone</div>
+                    </td>
+                    <td>
+                        <div>@item.StreetAddress</div>
+                        <div>@item.Ward, @item.District</div>
+                        <div>@item.City</div>
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.PaymentMethod))
+                        {
+                            <span class="badge bg-info"><i class="bi bi-credit-card"></i> @item.PaymentMethod</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Chưa chọn</span>
+                        }
+                    </td>
+                    <td>
+                        @switch (item.Status)
+                        {
+                            case OrderStatus.Pending:
+                                <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Chờ xử lý</span>
+                                break;
+                            case OrderStatus.Confirmed:
+                                <span class="badge bg-info text-dark"><i class="bi bi-check2-circle"></i> Đã xác nhận</span>
+                                break;
+                            case OrderStatus.Shipping:
+                                <span class="badge bg-primary"><i class="bi bi-truck"></i> Đang giao</span>
+                                break;
+                            case OrderStatus.Completed:
+                                <span class="badge bg-success"><i class="bi bi-bag-check"></i> Hoàn tất</span>
+                                break;
+                            case OrderStatus.Cancelled:
+                                <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Đã hủy</span>
+                                break;
+                            case OrderStatus.Paid:
+                                <span class="badge bg-success"><i class="bi bi-cash-stack"></i> Đã thanh toán</span>
+                                break;
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="ViewOrder" asp-controller="Order" asp-route-ordercode="@item.OrderCode"
+                           class="btn btn-sm btn-outline-primary rounded-pill px-3">Xem</a>
+                    </td>
+                    <td>
+                        <a asp-action="Delete" asp-controller="Order" asp-route-id="@item.OrderId"
+                           class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                           onclick="return confirm('Bạn có chắc chắn muốn xóa đơn hàng này?');">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Nếu bạn muốn phân trang cho Search thì phải truyền ViewBag.Pager như Index -->
+@if (pager != null)
+{
+    <partial name="_Paging" model="pager" />
+}
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#myTable').DataTable({
+                responsive: true,
+                paging: false,
+                info: false,
+                lengthChange: false,
+                searching: false,
+                language: {
+                    search: "🔍 Tìm kiếm:",
+                    zeroRecords: "Không tìm thấy dữ liệu phù hợp",
+                    infoEmpty: "",
+                    infoFiltered: ""
+                },
+                dom: 'Bfrtip',
+                buttons: [
+                    { extend: 'copyHtml5', text: '📋 Copy', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'csvHtml5', text: '📄 CSV', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'excelHtml5', text: '📊 Excel', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'pdfHtml5', text: '📝 PDF', className: 'btn btn-secondary btn-sm' },
+                    { extend: 'print', text: '🖨️ In', className: 'btn btn-secondary btn-sm' }
+                ]
+            });
+        });
+    </script>
+}

@@ -199,7 +199,7 @@ namespace WebToYen.Migrations
 
                     b.HasKey("ShippingId");
 
-                    b.ToTable("Shippings", (string)null);
+                    b.ToTable("Shippings");
                 });
 
             modelBuilder.Entity("WebToYen.Models.AppUser", b =>
@@ -285,6 +285,61 @@ namespace WebToYen.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("WebToYen.Models.Article", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Author")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Category")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Intro")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("PublishedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Articles");
+                });
+
+            modelBuilder.Entity("WebToYen.Models.ArticleBlock", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ArticleId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Caption")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Paragraph")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ArticleId");
+
+                    b.ToTable("ArticleBlocks");
+                });
+
             modelBuilder.Entity("WebToYen.Models.Banner", b =>
                 {
                     b.Property<int>("BannerId")
@@ -322,7 +377,7 @@ namespace WebToYen.Migrations
 
                     b.HasKey("BannerId");
 
-                    b.ToTable("Banners", (string)null);
+                    b.ToTable("Banners");
                 });
 
             modelBuilder.Entity("WebToYen.Models.Cart", b =>
@@ -349,7 +404,7 @@ namespace WebToYen.Migrations
 
                     b.HasKey("CartId");
 
-                    b.ToTable("Carts", (string)null);
+                    b.ToTable("Carts");
                 });
 
             modelBuilder.Entity("WebToYen.Models.CartItem", b =>
@@ -384,7 +439,7 @@ namespace WebToYen.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("CartItems", (string)null);
+                    b.ToTable("CartItems");
                 });
 
             modelBuilder.Entity("WebToYen.Models.Category", b =>
@@ -420,7 +475,41 @@ namespace WebToYen.Migrations
 
                     b.HasIndex("ParentId");
 
-                    b.ToTable("Categories", (string)null);
+                    b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("WebToYen.Models.CompanyInfo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CompanyName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Logo")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LogoBCT")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TaxCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CompanyInfos");
                 });
 
             modelBuilder.Entity("WebToYen.Models.Contact", b =>
@@ -446,6 +535,9 @@ namespace WebToYen.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsHandled")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Map")
                         .HasColumnType("nvarchar(max)");
 
@@ -460,7 +552,99 @@ namespace WebToYen.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Contacts", (string)null);
+                    b.ToTable("Contacts");
+                });
+
+            modelBuilder.Entity("WebToYen.Models.ContactFormModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ContactType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsHandled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Service")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ContactForms");
+                });
+
+            modelBuilder.Entity("WebToYen.Models.CustomerReview", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CustomerReviews");
+                });
+
+            modelBuilder.Entity("WebToYen.Models.FooterLink", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Group")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Url")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("FooterLinks");
                 });
 
             modelBuilder.Entity("WebToYen.Models.MomoInfo", b =>
@@ -496,7 +680,7 @@ namespace WebToYen.Migrations
 
                     b.HasIndex("OrderRefId");
 
-                    b.ToTable("MomoInfos", (string)null);
+                    b.ToTable("MomoInfos");
                 });
 
             modelBuilder.Entity("WebToYen.Models.Order", b =>
@@ -563,7 +747,7 @@ namespace WebToYen.Migrations
 
                     b.HasKey("OrderId");
 
-                    b.ToTable("Orders", (string)null);
+                    b.ToTable("Orders");
                 });
 
             modelBuilder.Entity("WebToYen.Models.OrderDraft", b =>
@@ -630,7 +814,7 @@ namespace WebToYen.Migrations
 
                     b.HasKey("OrderDraftId");
 
-                    b.ToTable("OrderDrafts", (string)null);
+                    b.ToTable("OrderDrafts");
                 });
 
             modelBuilder.Entity("WebToYen.Models.OrderDraftItem", b =>
@@ -662,7 +846,7 @@ namespace WebToYen.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("OrderDraftItems", (string)null);
+                    b.ToTable("OrderDraftItems");
                 });
 
             modelBuilder.Entity("WebToYen.Models.OrderItem", b =>
@@ -694,7 +878,7 @@ namespace WebToYen.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("OrderItems", (string)null);
+                    b.ToTable("OrderItems");
                 });
 
             modelBuilder.Entity("WebToYen.Models.Product", b =>
@@ -752,7 +936,7 @@ namespace WebToYen.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.ToTable("Products", (string)null);
+                    b.ToTable("Products");
                 });
 
             modelBuilder.Entity("WebToYen.Models.ProductImage", b =>
@@ -783,7 +967,7 @@ namespace WebToYen.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("ProductImages", (string)null);
+                    b.ToTable("ProductImages");
                 });
 
             modelBuilder.Entity("WebToYen.Models.ProductPromotion", b =>
@@ -798,7 +982,7 @@ namespace WebToYen.Migrations
 
                     b.HasIndex("PromotionId");
 
-                    b.ToTable("ProductPromotions", (string)null);
+                    b.ToTable("ProductPromotions");
                 });
 
             modelBuilder.Entity("WebToYen.Models.ProductQuantity", b =>
@@ -822,7 +1006,7 @@ namespace WebToYen.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("Quantities", (string)null);
+                    b.ToTable("Quantities");
                 });
 
             modelBuilder.Entity("WebToYen.Models.Promotion", b =>
@@ -873,7 +1057,7 @@ namespace WebToYen.Migrations
 
                     b.HasKey("PromotionId");
 
-                    b.ToTable("Promotions", (string)null);
+                    b.ToTable("Promotions");
                 });
 
             modelBuilder.Entity("WebToYen.Models.Review", b =>
@@ -924,7 +1108,7 @@ namespace WebToYen.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("Reviews", (string)null);
+                    b.ToTable("Reviews");
                 });
 
             modelBuilder.Entity("WebToYen.Models.Statistical", b =>
@@ -970,7 +1154,61 @@ namespace WebToYen.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Statistical", (string)null);
+                    b.ToTable("Statistical");
+                });
+
+            modelBuilder.Entity("WebToYen.Models.StoreLocation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("CompanyInfoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("StoreName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("WorkingHours")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyInfoId");
+
+                    b.ToTable("StoreLocations");
+                });
+
+            modelBuilder.Entity("WebToYen.Models.Subscriber", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Subscribers");
                 });
 
             modelBuilder.Entity("WebToYen.Models.VnpayInfo", b =>
@@ -1006,7 +1244,7 @@ namespace WebToYen.Migrations
 
                     b.HasIndex("OrderId");
 
-                    b.ToTable("VnpayInfos", (string)null);
+                    b.ToTable("VnpayInfos");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1058,6 +1296,17 @@ namespace WebToYen.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("WebToYen.Models.ArticleBlock", b =>
+                {
+                    b.HasOne("WebToYen.Models.Article", "Article")
+                        .WithMany("Blocks")
+                        .HasForeignKey("ArticleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Article");
                 });
 
             modelBuilder.Entity("WebToYen.Models.CartItem", b =>
@@ -1198,15 +1447,31 @@ namespace WebToYen.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("WebToYen.Models.StoreLocation", b =>
+                {
+                    b.HasOne("WebToYen.Models.CompanyInfo", "CompanyInfo")
+                        .WithMany("Stores")
+                        .HasForeignKey("CompanyInfoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CompanyInfo");
+                });
+
             modelBuilder.Entity("WebToYen.Models.VnpayInfo", b =>
                 {
                     b.HasOne("WebToYen.Models.Order", "Order")
-                        .WithMany()
+                        .WithMany("VnpayInfos")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Order");
+                });
+
+            modelBuilder.Entity("WebToYen.Models.Article", b =>
+                {
+                    b.Navigation("Blocks");
                 });
 
             modelBuilder.Entity("WebToYen.Models.Cart", b =>
@@ -1221,11 +1486,18 @@ namespace WebToYen.Migrations
                     b.Navigation("SubCategories");
                 });
 
+            modelBuilder.Entity("WebToYen.Models.CompanyInfo", b =>
+                {
+                    b.Navigation("Stores");
+                });
+
             modelBuilder.Entity("WebToYen.Models.Order", b =>
                 {
                     b.Navigation("MomoInfos");
 
                     b.Navigation("OrderItems");
+
+                    b.Navigation("VnpayInfos");
                 });
 
             modelBuilder.Entity("WebToYen.Models.OrderDraft", b =>

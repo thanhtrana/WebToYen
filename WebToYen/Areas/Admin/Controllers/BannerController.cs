@@ -30,6 +30,28 @@ namespace WebToYen.Areas.Admin.Controllers
             return View(await _dataContext.Banners.OrderByDescending(p => p.BannerId).ToListAsync());
         }
 
+
+        // BannerController.cs
+        [HttpGet]
+        public async Task<IActionResult> Search(string keyword)
+        {
+            if (string.IsNullOrWhiteSpace(keyword))
+            {
+                return RedirectToAction("Index");
+            }
+
+            keyword = keyword.Trim();
+
+            var results = await _dataContext.Banners
+                .Where(b => b.BannerName.Contains(keyword))
+                .OrderByDescending(b => b.BannerId)
+                .ToListAsync();
+
+            ViewBag.Keyword = keyword;
+            return View("Search", results); // Sử dụng view riêng: Search.cshtml
+        }
+
+
         [HttpGet]
         public IActionResult Create()
         {
